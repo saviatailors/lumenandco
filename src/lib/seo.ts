@@ -56,7 +56,7 @@ export const MARKET_HUBS: Array<{ hreflang: string; path: string }> = [
 export const SITE_URL = "https://www.lumenandco.in";
 export const BRAND_NAME = "Lumen & Co";
 export const BRAND_COLOR = "#EF4D23";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/lumen-and-co-logo.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 /**
  * Builds the TanStack Router head object containing meta tags, canonical link,

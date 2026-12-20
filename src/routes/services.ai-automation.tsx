@@ -123,7 +123,7 @@ function AiAutomationPage() {
       faqs={FAQS}
       relatedLinks={[
         { label: "Gen AI Marketing Agency", href: "/services/ai-marketing/", badge: "Service" },
-        { label: "Analytics & CRO", href: "/services/analytics-cro/", badge: "Service" },
+        { label: "7 Automation Workflows", href: "/blog/ai-marketing-automation-workflows-for-small-business/", badge: "Guide" },
         { label: "Dubai & UAE", href: "/dubai/", badge: "Market" },
         { label: "Book a Free Call", href: "/contact/", badge: "Contact" },
       ]}

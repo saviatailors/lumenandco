@@ -24,6 +24,189 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "ai-marketing-automation-workflows-for-small-business",
+    title: "AI Marketing Automation: 7 Workflows That Stop Small Businesses Losing Leads",
+    seoTitle: "AI Marketing Automation: 7 Workflows for SMBs",
+    metaDescription:
+      "7 AI marketing automation workflows small businesses can set up in weeks: instant lead replies, WhatsApp follow-up, lead scoring, booking and auto-reports.",
+    primaryKeyword: "AI marketing automation",
+    author: "Sahit Sai Pothala",
+    publishDate: "2026-12-21T11:00:00+05:30",
+    displayDate: "December 21, 2026",
+    readingTime: "6 min read",
+    market: "Global",
+    section: "AI Automation",
+    summary:
+      "The seven automations we set up first for clinics, D2C brands and service businesses, what each one does, and the tools that run them.",
+    directAnswer:
+      "AI marketing automation uses AI and workflow tools to handle repetitive marketing and sales tasks automatically: replying to new leads within a minute, following up on WhatsApp and email, scoring and routing leads, booking calls and building reports. For most small businesses, the biggest win is replying to every new lead instantly.",
+    relatedServiceUrl: "/services/ai-automation/",
+    relatedServiceLabel: "Explore AI Marketing Automation",
+    content: `
+## What is AI marketing automation?
+
+**Short answer:** it is using AI plus workflow tools so that routine marketing and sales jobs happen on their own, every time, without someone remembering to do them.
+
+Most small businesses don't have a lead problem. They have a follow-up problem. Leads arrive from Meta ads, Google, the website and WhatsApp, then wait hours for a reply, and many are gone by the time someone calls.
+
+---
+
+## The 7 workflows to set up first
+
+### 1. Instant reply to every new lead
+When a lead fills a Meta form, a website form or messages on WhatsApp, an AI-written reply goes out within a minute. It thanks them, answers the obvious question and offers a time to talk.
+
+### 2. WhatsApp and email follow-up sequence
+If the lead doesn't reply, they get two or three short, helpful follow-ups over the next few days, then stop. No one has to remember.
+
+### 3. AI lead qualification
+An AI assistant asks two or three questions (budget, timeline, location, treatment or product) and scores the lead, so your team calls the hottest ones first.
+
+### 4. Appointment booking
+Qualified leads get a booking link or available slots right in the chat, and the booking lands in your calendar and CRM.
+
+### 5. All leads in one place
+Every lead from every source goes into one CRM or Google Sheet with its source, so you finally know which ads bring customers.
+
+### 6. Review requests
+After a purchase or appointment, customers get a short message asking for a Google review. More reviews help you rank on Google Maps.
+
+### 7. Weekly report that writes itself
+Ad spend, leads, cost per lead and bookings are pulled into one report every Monday, with a plain-English AI summary of what changed.
+
+---
+
+## Which tools run these?
+
+| Job | Common tools |
+| --- | --- |
+| Connecting apps | Make, Zapier, n8n |
+| Messaging | WhatsApp Business API, Gmail, Outlook |
+| CRM | HubSpot, Zoho, GoHighLevel, Google Sheets |
+| AI writing and scoring | Models from OpenAI, Anthropic or Google |
+| Booking | Calendly, Google Calendar |
+
+Start with the tools you already pay for. The workflow matters more than the brand of tool.
+
+---
+
+## How long does it take?
+
+The first three workflows usually go live in two to four weeks. Start with instant replies, because it is the simplest to build and usually shows the fastest results.
+
+---
+
+## Get it built for you
+
+Lumen & Co builds AI marketing automation for businesses in India, the US, the UK and Dubai, in your own accounts, fully documented. See our [AI automation service](/services/ai-automation/) or read [what a Gen AI marketing agency does](/blog/what-is-a-gen-ai-marketing-agency/).
+`,
+    faqs: [
+      {
+        question: "Will automated replies feel robotic to customers?",
+        answer:
+          "Not if they are written in your brand's voice and hand over to a person quickly. The goal is a fast, helpful first reply, not replacing your team.",
+      },
+      {
+        question: "Do I need a big CRM to start?",
+        answer:
+          "No. Many small businesses start with WhatsApp Business, a Google Sheet and a workflow tool like Make or Zapier, then move to a CRM later.",
+      },
+      {
+        question: "Is AI automation safe for customer data?",
+        answer:
+          "Build it in your own accounts, give each tool only the access it needs, and keep a record of every workflow. That keeps you in control of the data.",
+      },
+    ],
+  },
+  {
+    slug: "hiring-a-digital-marketing-agency-in-dubai-guide",
+    title: "Hiring a Digital Marketing Agency in Dubai: A Practical Guide",
+    seoTitle: "Hiring a Digital Marketing Agency in Dubai",
+    metaDescription:
+      "How to choose a digital marketing agency in Dubai: local vs remote teams, what to ask, which channels work in the UAE, and how Gen AI changes the cost.",
+    primaryKeyword: "digital marketing agency Dubai",
+    author: "Sahit Sai Pothala",
+    publishDate: "2026-12-21T12:00:00+05:30",
+    displayDate: "December 21, 2026",
+    readingTime: "6 min read",
+    market: "Global",
+    section: "Dubai & UAE",
+    summary:
+      "A buyer's guide for Dubai and UAE businesses choosing a marketing agency, from channels and languages to pricing models and remote teams.",
+    directAnswer:
+      "To hire a good digital marketing agency in Dubai, look for proof of results in your industry, experience with the channels UAE buyers use (Instagram, TikTok, Snapchat, Google and WhatsApp), the ability to run English and Arabic campaigns, fast lead follow-up, and clear reporting on cost per lead. Remote agencies in India can offer the same quality at lower cost when they work in UAE hours.",
+    relatedServiceUrl: "/dubai/",
+    relatedServiceLabel: "See Lumen & Co for Dubai & UAE",
+    content: `
+## What should a Dubai business look for in a marketing agency?
+
+**Short answer:** results in your industry, the right channels for UAE audiences, English and Arabic capability, fast lead handling and honest reporting. Office location matters much less than these.
+
+---
+
+## Which channels work best in the UAE?
+
+- **Instagram and TikTok** for discovery, especially for real estate, beauty, hospitality and retail.
+- **Snapchat**, which stays popular in the Gulf and is often overlooked by agencies from other markets.
+- **Google Search and Maps** for high-intent searches like "dental clinic near me" or "villa for rent Dubai Marina".
+- **WhatsApp**, where most leads expect to continue the conversation. Slow WhatsApp replies lose deals.
+
+---
+
+## Local agency or remote team?
+
+| | Local Dubai agency | Remote team (for example India) |
+| --- | --- | --- |
+| Time difference | None | India is 1.5 hours ahead |
+| Cost | Higher, Dubai salaries and rent | Usually much lower for the same output |
+| In-person shoots | Easy | Arranged with local crews or done with Gen AI |
+| Creative volume | Often limited by cost | Higher, especially with Gen AI production |
+
+Many UAE brands now mix the two: a remote team for creative production, ads and automation, plus local crews for occasional shoots.
+
+---
+
+## 7 questions to ask before you sign
+
+1. Show me results you got for a business like mine.
+2. Who will actually run my account, and will I speak to them directly?
+3. Can you run campaigns in English and Arabic?
+4. How fast will leads get a reply, and who handles WhatsApp?
+5. How many new ad creatives will you test each month?
+6. What will you report on every week?
+7. What is the minimum contract, and what happens after it?
+
+---
+
+## How Gen AI changes the cost
+
+Gen AI tools let an agency produce and test many more video and image ads for the same budget. In a crowded market like Dubai, where creative tires quickly, that volume is often what lowers cost per lead. Ask any agency how they use AI and who checks the output.
+
+---
+
+## Work with Lumen & Co in Dubai
+
+Lumen & Co is a Gen AI marketing agency based in India that works with Dubai and UAE brands in your business hours, with AED or USD billing. See [our Dubai page](/dubai/) or [book a free strategy call](/contact/).
+`,
+    faqs: [
+      {
+        question: "How much does a digital marketing agency in Dubai cost?",
+        answer:
+          "It depends on channels, creative volume and whether ad management is included. Remote teams in India usually cost noticeably less than Dubai-based agencies for similar work. Ask for pricing tied to clear monthly deliverables.",
+      },
+      {
+        question: "Do I need Arabic ads in Dubai?",
+        answer:
+          "Not always. Many Dubai audiences respond well to English, but Arabic versions often help for local Emirati and wider GCC audiences. Test both if your customers include them.",
+      },
+      {
+        question: "Can a remote agency manage Google Maps for my Dubai business?",
+        answer:
+          "Yes. Google Business Profile, reviews and local SEO are managed online. You only need to verify the profile at your Dubai address.",
+      },
+    ],
+  },
+  {
     slug: "what-is-a-gen-ai-marketing-agency",
     title: "What Is a Gen AI Marketing Agency? How to Choose One in India",
     seoTitle: "What Is a Gen AI Marketing Agency? India Guide",

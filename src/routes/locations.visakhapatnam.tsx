@@ -63,7 +63,7 @@ function VisakhapatnamPage() {
       targetMarket="India"
       metrics={[
         { value: "Vizag", label: "Creative Headquarters", sub: "Andhra Pradesh, India" },
-        { value: "180+", label: "Brands Scaled Globally", sub: "from our Vizag studio" },
+        { value: "4", label: "Markets Served", sub: "India, US, UK and UAE" },
         { value: "Local + Global", label: "Market Reach", sub: "serving Andhra Pradesh & the US" },
         { value: "100%", label: "Direct Founder Access", sub: "with Sahit Sai Pothala" },
       ]}

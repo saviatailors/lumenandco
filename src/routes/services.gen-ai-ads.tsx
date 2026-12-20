@@ -36,7 +36,7 @@ export const Route = createFileRoute("/services/gen-ai-ads")({
         {
           question: "Do AI ads actually convert as well as real footage?",
           answer:
-            "Yes. In our testing across 180+ brands, Gen AI ad variants match or exceed standard camera shoots on Meta and TikTok when built around proven direct-response frameworks. The real advantage is testing velocity: we can test 10 visual hooks for the cost and turnaround time of a single live production.",
+            "Yes. In our testing, Gen AI ad variants match or exceed standard camera shoots on Meta and TikTok when built around proven direct-response frameworks. The real advantage is testing velocity: we can test 10 visual hooks for the cost and turnaround time of a single live production.",
         },
         {
           question: "Who owns the intellectual property (IP) of the AI creatives?",
@@ -141,7 +141,7 @@ function GenAiAdsPage() {
         {
           question: "Do AI ads actually convert as well as real footage?",
           answer:
-            "Yes. In our testing across 180+ brands, Gen AI ad variants match or exceed standard camera shoots on Meta and TikTok when built around proven direct-response frameworks. The real advantage is testing velocity: we can test 10 visual hooks for the cost and turnaround time of a single live production.",
+            "Yes. In our testing, Gen AI ad variants match or exceed standard camera shoots on Meta and TikTok when built around proven direct-response frameworks. The real advantage is testing velocity: we can test 10 visual hooks for the cost and turnaround time of a single live production.",
         },
         {
           question: "Who owns the intellectual property (IP) of the AI creatives?",

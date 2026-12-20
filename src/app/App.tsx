@@ -63,7 +63,7 @@ export default function App() {
                 animationDelay: "160ms",
               }}
             >
-              Lumen &amp; Co is a creative, AI-powered digital marketing agency based in India offering Gen AI ads, video editing, creatives, performance ads, SEO and CRO for brands in India and the US.
+              Lumen &amp; Co is a creative, Gen AI-powered digital marketing and automation agency based in India. We make AI ads, reels and creatives, run Meta and Google ads, and handle SEO, GEO and CRO for brands in India, the US, the UK and Dubai.
             </p>
 
             <button

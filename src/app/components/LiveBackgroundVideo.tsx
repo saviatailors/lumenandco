@@ -27,10 +27,26 @@ export default function LiveBackgroundVideo({
 }: LiveBackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  // Sources are picked after mount so phones download a small 720p file (about 0.5 MB)
+  // instead of the full-size desktop video, and data-saver users get the poster only.
+  const [sources, setSources] = useState<{ webm?: string; mp4?: string } | null>(null);
+
+  useEffect(() => {
+    const conn = (navigator as any).connection;
+    if (conn?.saveData || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setSources({});
+      return;
+    }
+    if (window.innerWidth < 768 && mp4Src === "/videos/hero-bg.mp4") {
+      setSources({ mp4: "/videos/hero-bg-mobile.mp4" });
+    } else {
+      setSources({ webm: webmSrc, mp4: mp4Src });
+    }
+  }, [mp4Src, webmSrc]);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !sources || (!sources.webm && !sources.mp4)) return;
 
     let isDisposed = false;
 
@@ -189,7 +205,7 @@ export default function LiveBackgroundVideo({
       window.removeEventListener("focus", handleWakeup);
       window.removeEventListener("pageshow", handleWakeup);
     };
-  }, [fallbackSrc]);
+  }, [fallbackSrc, sources]);
 
   return (
     <div className={containerClassName}>
@@ -217,7 +233,7 @@ export default function LiveBackgroundVideo({
         loop
         muted
         playsInline
-        preload="auto"
+        preload={sources && (sources.webm || sources.mp4) ? "auto" : "none"}
         disablePictureInPicture
         disableRemotePlayback
         poster={poster}
@@ -225,11 +241,13 @@ export default function LiveBackgroundVideo({
         {...({ "webkit-playsinline": "true", "x5-playsinline": "true" } as any)}
       >
         {/* Optimized local VP9 WebM first (smooth, lightweight, zero-audio) */}
-        {webmSrc && <source src={webmSrc} type="video/webm" />}
+        {sources?.webm && <source src={sources.webm} type="video/webm" />}
         {/* Universal local H.264 MP4 */}
-        {mp4Src && <source src={mp4Src} type="video/mp4" />}
+        {sources?.mp4 && <source src={sources.mp4} type="video/mp4" />}
         {/* Remote CDN fallback */}
-        {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
+        {sources && (sources.webm || sources.mp4) && fallbackSrc && (
+          <source src={fallbackSrc} type="video/mp4" />
+        )}
       </video>
 
       {/* Decorative / Brand gradient overlay */}

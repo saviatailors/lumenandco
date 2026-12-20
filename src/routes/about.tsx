@@ -106,7 +106,7 @@ function AboutPage() {
                 "We started with one core belief: an agency should be judged by the profit it creates, not the decks it delivers."
               </p>
               <p>
-                Eight years and over 180 brands later, that is still the only number on our first slide. We saw firsthand how traditional agencies in India and the US bloated their retainers with layers of non-working middle management while junior interns executed the actual campaigns.
+                That is still the only number on our first slide. We saw firsthand how traditional agencies in India and the US bloated their retainers with layers of non-working middle management while junior interns executed the actual campaigns.
               </p>
               <p>
                 At <strong>Lumen &amp; Co</strong>, we built a lean, high-velocity creative engineering model. By marrying generative AI tools with elite human creative directors, we deliver in days what old-school production houses take weeks to schedule.

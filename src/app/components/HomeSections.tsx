@@ -8,8 +8,7 @@ import {
   BarChart3,
   ChevronRight,
   Quote,
-  Star,
-  Play,
+  Play, Sparkles, Bot
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { openLeadForm } from "./LeadForm";
@@ -109,40 +108,52 @@ function LogoStrip() {
 
 const SERVICES = [
   {
+    icon: Sparkles,
+    title: "Gen AI marketing",
+    body: "AI-assisted strategy, content and testing across every channel, with human creative direction.",
+    href: "/services/ai-marketing/",
+  },
+  {
+    icon: Bot,
+    title: "AI automation",
+    body: "Instant WhatsApp and email replies to leads, AI qualification, CRM workflows and auto-reports.",
+    href: "/services/ai-automation/",
+  },
+  {
     icon: Clapperboard,
     title: "Video editing",
     body: "Short-form edits, motion graphics and platform-native cuts built for retention, not just views.",
-    href: "/services/video-editing",
+    href: "/services/video-editing/",
   },
   {
     icon: Brain,
     title: "Gen AI advertising",
     body: "AI-generated concepts, copy and creative variants scaled into real campaigns with human oversight.",
-    href: "/services/gen-ai-ads",
+    href: "/services/gen-ai-ads/",
   },
   {
     icon: Palette,
     title: "Creatives",
     body: "Statics, carousels, UGC-style hooks and brand assets shipped weekly and plugged into ad sets.",
-    href: "/services/creatives",
+    href: "/services/creatives/",
   },
   {
     icon: Megaphone,
     title: "Ads",
     body: "Paid search and social campaigns rebuilt around profit, with weekly testing and budget guardrails.",
-    href: "/services/performance-ads",
+    href: "/services/performance-ads/",
   },
   {
     icon: Search,
     title: "SEO",
     body: "Technical fixes, content clusters and authority building for the terms your buyers actually search.",
-    href: "/services/seo",
+    href: "/services/seo/",
   },
   {
     icon: BarChart3,
     title: "Analytics & CRO",
     body: "Clean attribution, server-side tracking and landing pages tuned until the conversion rate moves.",
-    href: "/services/analytics-cro",
+    href: "/services/analytics-cro/",
   },
 ];
 
@@ -151,7 +162,7 @@ function Services() {
     <section id="services" className="scroll-mt-4 mt-3 sm:mt-4 bg-white/70 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-10">
       <Eyebrow>What we do</Eyebrow>
       <Title lead="Creative + media," italic="one" tail="growth engine" />
-      <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+      <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {SERVICES.map((s, i) => {
           const Icon = s.icon;
           return (
@@ -402,10 +413,10 @@ import { TrendingUp } from "lucide-react";
 import Gauge from "./Gauge";
 
 const STATS = [
-  { v: "$48M", l: "ad spend managed" },
-  { v: "180+", l: "brands scaled" },
-  { v: "4.1x", l: "median blended ROAS" },
-  { v: "21 days", l: "to first launch" },
+  { v: "21 days", l: "from kickoff to first launch" },
+  { v: "4", l: "markets: India, US, UK & UAE" },
+  { v: "Weekly", l: "new creative tests" },
+  { v: "90 days", l: "then month-to-month, no lock-in" },
 ];
 
 function MetaAdsCard() {
@@ -414,7 +425,7 @@ function MetaAdsCard() {
       <div className="bg-white/80 rounded-2xl p-4 sm:p-5 h-full flex flex-col justify-between">
         <div className="flex items-center justify-between" style={{ fontSize: 12 }}>
           <span style={{ color: ORANGE }}>Meta Ads</span>
-          <span className="text-neutral-500">This Month</span>
+          <span className="text-neutral-500">Sample dashboard</span>
         </div>
         <div className="mt-3">
           <div className="flex items-center gap-2">
@@ -481,23 +492,23 @@ function Stats() {
   );
 }
 
-const QUOTES = [
+const PROMISES = [
   {
-    q: "They rebuilt our tracking in week one and found 30% of revenue we were not attributing. Everything after that was easier.",
-    n: "Maya Ellis",
-    r: "VP Growth, Fable",
+    q: "Every ad, reel and campaign is directed by a person, not just generated. AI gives us speed and volume; people decide what is on-brand and what will sell.",
+    n: "Human creative direction",
+    r: "On every account",
   },
   {
-    q: "The creative volume is the unlock. We ship more tests in a month than our old agency ran in a quarter.",
-    n: "Daniel Roth",
-    r: "CMO, Northbeam",
+    q: "We report on leads, cost per lead and revenue, not reach and likes. If a test doesn't move those numbers, we stop it and try the next idea.",
+    n: "Judged on results",
+    r: "Weekly reporting",
   },
 ];
 
 function Testimonials() {
   return (
     <section className="mt-3 sm:mt-4 grid gap-3 sm:gap-4 lg:grid-cols-2">
-      {QUOTES.map((t, i) => (
+      {PROMISES.map((t, i) => (
         <figure
           key={t.n}
           className="bg-white/70 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 animate-fade-in hover-lift"
@@ -510,20 +521,12 @@ function Testimonials() {
           >
             {t.q}
           </blockquote>
-          <figcaption className="mt-6 flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full" style={{ backgroundColor: "#fdece7" }} />
-            <span>
-              <span className="block" style={{ fontSize: 14, fontWeight: 600 }}>
-                {t.n}
-              </span>
-              <span className="block text-neutral-500" style={{ fontSize: 13 }}>
-                {t.r}
-              </span>
+          <figcaption className="mt-6">
+            <span className="block" style={{ fontSize: 14, fontWeight: 600 }}>
+              {t.n}
             </span>
-            <span className="ml-auto flex gap-0.5">
-              {Array.from({ length: 5 }).map((_, k) => (
-                <Star key={k} className="w-3.5 h-3.5" style={{ color: ORANGE }} fill={ORANGE} />
-              ))}
+            <span className="block text-neutral-500" style={{ fontSize: 13 }}>
+              {t.r}
             </span>
           </figcaption>
         </figure>
@@ -533,10 +536,10 @@ function Testimonials() {
 }
 
 const TEAM = [
-  { n: "Maya Okafor", r: "Founder & media buyer" },
-  { n: "Tomas Berg", r: "Head of SEO" },
-  { n: "Ada Lindqvist", r: "Creative director" },
-  { n: "Rahul Menon", r: "Analytics lead" },
+  { n: "Sahit Sai Pothala", r: "Founder & head of growth" },
+  { n: "Creative & Gen AI studio", r: "Ads, reels and design" },
+  { n: "Performance team", r: "Meta & Google ads" },
+  { n: "SEO & automation", r: "Search, GEO and AI workflows" },
 ];
 
 function About() {
@@ -551,9 +554,10 @@ function About() {
           weekly call, reporting on contribution margin instead of impressions.
         </p>
         <p className="mt-3 text-neutral-600" style={{ fontSize: 15, lineHeight: 1.7 }}>
-          We started in 2018 with one belief: an agency should be judged by the profit
-          it creates, not the decks it delivers. Eight years and 180 brands later, that
-          is still the only number on the first slide.
+          Lumen &amp; Co was built on one belief: an agency should be judged by the profit
+          it creates, not the decks it delivers. From our studio in Visakhapatnam we work
+          with brands across India, the US, the UK and Dubai. Profit is still the only
+          number on the first slide.
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {TEAM.map((t, i) => (
@@ -672,8 +676,11 @@ export function Footer() {
         <div>
           <Link to="/" className="inline-block">
             <img
-              src="/lumen-and-co-logo.png"
+              src="/logo-nav.png"
               alt="Lumen & Co Agency"
+              width={320}
+              height={180}
+              loading="lazy"
               className="h-11 sm:h-12 w-auto object-contain transition-all hover:scale-105"
             />
           </Link>

@@ -126,7 +126,7 @@ function DubaiPage() {
       relatedLinks={[
         { label: "AI Marketing Automation", href: "/services/ai-automation/", badge: "Service" },
         { label: "Gen AI Ads", href: "/services/gen-ai-ads/", badge: "Service" },
-        { label: "United Kingdom", href: "/uk/", badge: "Market" },
+        { label: "Guide: Hiring an Agency in Dubai", href: "/blog/hiring-a-digital-marketing-agency-in-dubai-guide/", badge: "Guide" },
         { label: "Book a Free Call", href: "/contact/", badge: "Contact" },
       ]}
     />

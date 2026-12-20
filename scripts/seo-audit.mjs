@@ -24,6 +24,8 @@ const ROUTES = [
   { path: "/blog/med-spa-marketing-15-ideas-that-book-more-consultations/", titleMax: 60, descMax: 155 },
   { path: "/blog/what-is-a-gen-ai-marketing-agency/", titleMax: 60, descMax: 155 },
   { path: "/blog/geo-vs-seo-get-recommended-by-chatgpt-and-google-ai/", titleMax: 60, descMax: 155 },
+  { path: "/blog/ai-marketing-automation-workflows-for-small-business/", titleMax: 60, descMax: 155 },
+  { path: "/blog/hiring-a-digital-marketing-agency-in-dubai-guide/", titleMax: 60, descMax: 155 },
   { path: "/about/", titleMax: 60, descMax: 155, expectedH1: "A Growth Team That Lives in Your Numbers" },
   { path: "/contact/", titleMax: 60, descMax: 155, expectedH1: "Let's Talk Growth" }
 ];

@@ -90,7 +90,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       metaList.push({ name: "google-site-verification", content: gscVerification });
     }
 
-    const scriptList: Array<{ type?: string; src?: string; async?: boolean; children?: string }> = [];
+    const scriptList: Array<{ type?: string; src?: string; async?: boolean; defer?: boolean; children?: string }> = [];
+
+    // Vercel Web Analytics (enabled on the Vercel project; no ID needed). Counts page views
+    // and visitors per page, country and referrer without cookies.
+    scriptList.push({
+      children: "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };",
+    });
+    scriptList.push({ src: "/_vercel/insights/script.js", defer: true });
 
     if (ga4Id) {
       scriptList.push({
