@@ -4,6 +4,7 @@ import Navbar from "@/app/components/Navbar";
 import { Footer, Eyebrow } from "@/app/components/HomeSections";
 import LeadFormDialog, { openLeadForm } from "@/app/components/LeadForm";
 import { buildSeoMeta } from "@/lib/seo";
+import LiveBackgroundVideo from "@/app/components/LiveBackgroundVideo";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -29,9 +30,10 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <div
-      className="relative min-h-screen w-full bg-[#f8f9fa] text-[#111] p-3 sm:p-4"
+      className="relative min-h-screen w-full text-[#111] p-3 sm:p-4"
       style={{ fontFamily: "Inter, sans-serif" }}
     >
+      <LiveBackgroundVideo />
       <div className="relative z-10 max-w-5xl mx-auto">
         <Navbar />
 

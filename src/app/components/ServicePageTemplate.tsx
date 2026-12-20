@@ -14,6 +14,7 @@ import {
 import Navbar from "./Navbar";
 import LeadFormDialog, { openLeadForm } from "./LeadForm";
 import { Footer, Eyebrow } from "./HomeSections";
+import LiveBackgroundVideo from "@/app/components/LiveBackgroundVideo";
 
 export interface FaqData {
   question: string;
@@ -62,9 +63,10 @@ export default function ServicePageTemplate(props: ServicePageProps) {
 
   return (
     <div
-      className="relative min-h-screen w-full bg-[#f8f9fa] text-[#111] p-3 sm:p-4"
+      className="relative min-h-screen w-full text-[#111] p-3 sm:p-4"
       style={{ fontFamily: "Inter, sans-serif" }}
     >
+      <LiveBackgroundVideo />
       <div className="relative z-10 max-w-6xl mx-auto">
         <Navbar />
 
@@ -117,7 +119,7 @@ export default function ServicePageTemplate(props: ServicePageProps) {
           </div>
 
           {/* Quick Trust Badges */}
-          <div className="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs text-neutral-500">
+          <div className="mt-8 mx-auto w-fit max-w-full flex flex-wrap justify-center items-center gap-x-6 gap-y-2 rounded-2xl sm:rounded-full bg-white/80 backdrop-blur px-5 py-2.5 text-xs text-neutral-600 shadow-sm">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#ef4d23]" /> 21-day turnaround to launch
             </span>
