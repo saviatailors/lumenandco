@@ -130,7 +130,7 @@ function VideoEditingPage() {
         badge: "Video Retainer Packages",
         headline: "Predictable Monthly Post-Production Capacity",
         details:
-          "US plans start from $600/month for dedicated editing bandwidth. Indian creators and brands receive custom volume pricing in INR. No long-term lock-ins.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days.",
       }}
       faqs={[
         {

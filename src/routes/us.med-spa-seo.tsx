@@ -131,7 +131,7 @@ function MedSpaSeoPage() {
         badge: "Specialized Med Spa SEO",
         headline: "Long-Term Patient Pipeline Without Ongoing Ad Costs",
         details:
-          "Monthly retainers starting from $600/month. No setup fees and no long-term lock-in after the initial 90-day foundational sprint.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days. Invoiced in USD.",
       }}
       faqs={[
         {

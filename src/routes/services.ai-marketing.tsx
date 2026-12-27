@@ -119,7 +119,7 @@ function AiMarketingPage() {
         badge: "Plans",
         headline: "Monthly AI Marketing Plans",
         details:
-          "US plans start at $600/month. India, UK and UAE plans are quoted after a free strategy call.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days.",
       }}
       faqs={FAQS}
       relatedLinks={[

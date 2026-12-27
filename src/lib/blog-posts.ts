@@ -99,7 +99,7 @@ These are starting points, not quotes. Spend more in your busy season and less i
 
 ## What Lumen & Co charges
 
-Lumen & Co plans start at ₹45,000 a month for creative and reels, and ₹85,000 a month for creative plus Meta and Google ads management. They include Gen AI production, weekly creative tests and lead follow-up. See [our Vizag page](/locations/visakhapatnam/), the full [pricing](/pricing/), or read [how to choose an agency in Vizag](/blog/how-to-choose-a-digital-marketing-agency-in-vizag/).
+Lumen & Co doesn't sell fixed packages. We quote each business after a free call, based on what it needs: content, ads, local SEO, follow-up, or only one of them. See [our Vizag page](/locations/visakhapatnam/), [how we price](/pricing/), or read [how to choose an agency in Vizag](/blog/how-to-choose-a-digital-marketing-agency-in-vizag/).
 `,
     faqs: [
       {
@@ -661,10 +661,7 @@ Digital marketing agencies in India generally bill under four primary structures
 
 ### How Lumen & Co Structures Pricing
 
-At **Lumen & Co**, we believe clients should judge agencies on profit, not on decks. We offer transparent month-to-month retainers for Indian brands and US businesses with no long-term lock-in after the initial 90 days.
-
-* **India Retainers:** Custom packages tailored around your growth stage starting from ₹35,000/month.
-* **US Offshore Retainers:** Dedicated creative and media buying teams starting from **$600/month**.
+At **Lumen & Co**, we believe clients should judge agencies on profit, not on decks. We don't sell fixed packages. Every client gets a custom quote after a free call, based on content volume, channels and automation needs, with month-to-month terms after the first 90 days.
 
 Ready to see how much pipeline you can generate? [Book a free strategy call](/contact/) with founder Sahit Sai Pothala or explore our [digital marketing packages](/pricing/).
 `,

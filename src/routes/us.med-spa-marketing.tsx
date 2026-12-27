@@ -130,7 +130,7 @@ function MedSpaMarketingPage() {
         badge: "Specialized Aesthetic Retainer",
         headline: "Predictable Patient Acquisition for Aesthetic Practices",
         details:
-          "Retainers starting from $600/month for dedicated creative, SEO, and paid ad management. Tailored packages for single-location med spas and multi-city aesthetic groups.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days. Invoiced in USD.",
       }}
       faqs={[
         {

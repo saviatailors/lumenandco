@@ -7,7 +7,7 @@ export const Route = createFileRoute("/us/")({
     buildSeoMeta({
       title: "Offshore Digital Marketing Agency from India | Lumen & Co",
       description:
-        "US-quality creative and marketing at a smarter cost. Dedicated team, US-hours calls, plans from $600/month.",
+        "US-quality creative and marketing at a smarter cost. Dedicated team, US-hours calls, custom quotes in USD.",
       canonicalPath: "/us/",
       locale: "en_US",
       marketAlternates: true,
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/us/")({
         {
           question: "How much can a US agency or business save by partnering with Lumen & Co?",
           answer:
-            "Hiring a full in-house US creative and media team (video editor, designer, media buyer, copywriter) costs upwards of $22,000 to $30,000/month in salaries and benefits. Lumen & Co provides an entire embedded team starting at just $600 to $2,500/month.",
+            "Hiring a full in-house US creative and media team (video editor, designer, media buyer, copywriter) costs upwards of $22,000 to $30,000/month in salaries and benefits. Lumen & Co provides an embedded team for a fraction of that, quoted to what you need.",
         },
         {
           question: "How is communication handled?",
@@ -60,10 +60,10 @@ function UsHubPage() {
     <ServicePageTemplate
       eyebrow="lumen&co • United States Operations"
       h1="Your Offshore Creative Marketing Team"
-      heroSubtitle="Lumen & Co serves ambitious US businesses and aesthetic clinics as a high-velocity offshore digital marketing agency from India, delivering Silicon Valley creative quality and scientific media buying with plans starting from $600/month."
+      heroSubtitle="Lumen & Co serves ambitious US businesses and aesthetic clinics as a high-velocity offshore digital marketing agency from India, delivering Silicon Valley creative quality and scientific media buying with custom quotes in USD."
       targetMarket="US"
       metrics={[
-        { value: "From $600", label: "Monthly US Plans", sub: "predictable fixed retainers" },
+        { value: "Custom", label: "Quotes in USD", sub: "based on what you need" },
         { value: "US Hours", label: "Dedicated Call Windows", sub: "EST / CST / PST availability" },
         { value: "Fixed", label: "Monthly Pricing", sub: "no surprise invoices" },
         { value: "24/7", label: "Overnight Production Cycles", sub: "brief in evening, review in morning" },
@@ -132,7 +132,7 @@ function UsHubPage() {
         badge: "US Dollar Retainers",
         headline: "US Quality at Offshore Economics",
         details:
-          "Predictable monthly retainers starting from $600/month. No payroll taxes, healthcare overhead, or long-term lock-in after 90 days. Invoiced cleanly in USD.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days. Invoiced in USD.",
       }}
       faqs={[
         {
@@ -143,7 +143,7 @@ function UsHubPage() {
         {
           question: "How much can a US agency or business save by partnering with Lumen & Co?",
           answer:
-            "Hiring a full in-house US creative and media team (video editor, designer, media buyer, copywriter) costs upwards of $22,000 to $30,000/month in salaries and benefits. Lumen & Co provides an entire embedded team starting at just $600 to $2,500/month.",
+            "Hiring a full in-house US creative and media team (video editor, designer, media buyer, copywriter) costs upwards of $22,000 to $30,000/month in salaries and benefits. Lumen & Co provides an embedded team for a fraction of that, quoted to what you need.",
         },
         {
           question: "How is communication handled?",

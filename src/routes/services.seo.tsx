@@ -131,7 +131,7 @@ function SeoPage() {
         badge: "Transparent SEO Retainers",
         headline: "Predictable Organic Investment with No Lock-In",
         details:
-          "US plans start at $600/month. Indian packages tailored to local vs national competition. Month-to-month flexibility after the first 90 days.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days.",
       }}
       faqs={[
         {

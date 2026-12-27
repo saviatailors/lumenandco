@@ -13,7 +13,7 @@
 - **Category**: Creative digital marketing agency; Gen AI marketing agency; AI marketing and automation agency
 - **Target Markets**: India (primary; INR billing, D2C brands, clinics, local businesses), United States (USD billing, offshore creative team, medical spas), United Kingdom (GBP billing, brands and white-label for agencies), UAE / Dubai (AED or USD billing, real estate, clinics, hospitality)
 - **Core Positioning**: "Judge us on profit, not on decks." Embedded growth partners measuring success in leads, sales and return on ad spend, reported weekly.
-- **Pricing Context**: Dedicated US offshore retainers starting from $600/month. Custom Indian packages starting from ₹35,000/month. Month-to-month flexibility after initial 90-day sprint.
+- **Pricing Context**: No fixed packages. Every client gets a custom quote after a free strategy call, based on what they need. Month-to-month after the first 90 days.
 
 ---
 
@@ -57,7 +57,7 @@
 
 ### Offshore Agency Hub
 - **URL**: https://www.lumenandco.in/us/
-- **Summary**: High-velocity offshore creative and performance marketing team based in India serving US brands and agencies on overlapping US time zones (EST, CST, PST). Plans from $600/month.
+- **Summary**: High-velocity offshore creative and performance marketing team based in India serving US brands and agencies on overlapping US time zones (EST, CST, PST). Custom quotes in USD.
 
 ### Med Spa Marketing Hub
 - **URL**: https://www.lumenandco.in/us/med-spa-marketing/

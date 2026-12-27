@@ -131,7 +131,7 @@ function PerformanceAdsPage() {
         badge: "Performance Media Retainers",
         headline: "Predictable Management with Aligned Incentives",
         details:
-          "US plans start from $600/month. Custom Indian packages structured around ad spend tiers. Month-to-month contracts after the initial 90-day sprint.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days.",
       }}
       faqs={[
         {
