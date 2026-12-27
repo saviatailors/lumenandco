@@ -42,9 +42,7 @@ export default function PortalPage() {
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white px-5 py-4">
           <div>
-            <p className="text-[11px] uppercase tracking-widest text-neutral-400">
-              lumen&co
-            </p>
+            <p className="text-[11px] uppercase tracking-widest text-neutral-400">lumen&co</p>
             <h1
               className="text-2xl text-neutral-900"
               style={{ fontFamily: "'Instrument Serif', serif", fontStyle: "italic" }}
@@ -71,13 +69,6 @@ export default function PortalPage() {
         ) : (
           <div className="mt-3">
             <EnquiryDashboard enquiries={enquiries} initialId={activeId} />
-            <p className="px-2 pb-10 text-xs text-neutral-500">
-              Prefer signing in?{" "}
-              <Link to="/client/" className="underline">
-                Use your email address
-              </Link>{" "}
-              to reach this dashboard any time.
-            </p>
           </div>
         )}
       </div>

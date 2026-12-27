@@ -82,6 +82,77 @@ export type Database = {
         };
         Relationships: [];
       };
+      chat_messages: {
+        Row: {
+          author_id: string | null;
+          author_name: string;
+          body: string;
+          client_id: string | null;
+          created_at: string;
+          from_client: boolean;
+          id: string;
+        };
+        Insert: {
+          author_id?: string | null;
+          author_name?: string;
+          body: string;
+          client_id?: string | null;
+          created_at?: string;
+          from_client?: boolean;
+          id?: string;
+        };
+        Update: {
+          author_id?: string | null;
+          author_name?: string;
+          body?: string;
+          client_id?: string | null;
+          created_at?: string;
+          from_client?: boolean;
+          id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "chat_messages_client_id_fkey";
+            columns: ["client_id"];
+            isOneToOne: false;
+            referencedRelation: "clients";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      chat_reads: {
+        Row: {
+          channel: string;
+          profile_id: string;
+          read_at: string;
+        };
+        Insert: {
+          channel: string;
+          profile_id?: string;
+          read_at?: string;
+        };
+        Update: {
+          channel?: string;
+          profile_id?: string;
+          read_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "chat_reads_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       client_contacts: {
         Row: {
           can_approve: boolean;
@@ -92,7 +163,9 @@ export type Database = {
           id: string;
           is_primary: boolean;
           job_title: string;
+          login_code_sent_at: string;
           phone: string;
+          portal_access: boolean;
           profile_id: string | null;
           updated_at: string;
         };
@@ -105,7 +178,9 @@ export type Database = {
           id?: string;
           is_primary?: boolean;
           job_title?: string;
+          login_code_sent_at?: string;
           phone?: string;
+          portal_access?: boolean;
           profile_id?: string | null;
           updated_at?: string;
         };
@@ -118,7 +193,9 @@ export type Database = {
           id?: string;
           is_primary?: boolean;
           job_title?: string;
+          login_code_sent_at?: string;
           phone?: string;
+          portal_access?: boolean;
           profile_id?: string | null;
           updated_at?: string;
         };
@@ -973,6 +1050,105 @@ export type Database = {
         };
         Relationships: [];
       };
+      task_comments: {
+        Row: {
+          author_id: string | null;
+          author_name: string;
+          body: string;
+          created_at: string;
+          from_client: boolean;
+          id: string;
+          is_internal: boolean;
+          task_id: string;
+        };
+        Insert: {
+          author_id?: string | null;
+          author_name?: string;
+          body: string;
+          created_at?: string;
+          from_client?: boolean;
+          id?: string;
+          is_internal?: boolean;
+          task_id: string;
+        };
+        Update: {
+          author_id?: string | null;
+          author_name?: string;
+          body?: string;
+          created_at?: string;
+          from_client?: boolean;
+          id?: string;
+          is_internal?: boolean;
+          task_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "task_comments_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "task_comments_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: false;
+            referencedRelation: "tasks";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      task_versions: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          file_path: string;
+          id: string;
+          link: string;
+          note: string;
+          shared_at: string | null;
+          task_id: string;
+          version: number;
+        };
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          file_path?: string;
+          id?: string;
+          link?: string;
+          note?: string;
+          shared_at?: string | null;
+          task_id: string;
+          version?: number;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          file_path?: string;
+          id?: string;
+          link?: string;
+          note?: string;
+          shared_at?: string | null;
+          task_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "task_versions_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "task_versions_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: false;
+            referencedRelation: "tasks";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       tasks: {
         Row: {
           approved_at: string | null;
@@ -985,7 +1161,6 @@ export type Database = {
           description: string;
           due_date: string | null;
           id: string;
-          preview_url: string;
           priority: number;
           project_id: string | null;
           published_at: string | null;
@@ -1005,7 +1180,6 @@ export type Database = {
           description?: string;
           due_date?: string | null;
           id?: string;
-          preview_url?: string;
           priority?: number;
           project_id?: string | null;
           published_at?: string | null;
@@ -1025,7 +1199,6 @@ export type Database = {
           description?: string;
           due_date?: string | null;
           id?: string;
-          preview_url?: string;
           priority?: number;
           project_id?: string | null;
           published_at?: string | null;
@@ -1156,6 +1329,18 @@ export type Database = {
       };
     };
     Functions: {
+      chat_channels: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          channel: string;
+          last_at: string;
+          unread: number;
+        }[];
+      };
+      claim_sign_in_code: {
+        Args: { p_email: string };
+        Returns: boolean;
+      };
       convert_lead: {
         Args: { p_lead_id: string };
         Returns: string;
@@ -1172,6 +1357,20 @@ export type Database = {
         };
         Returns: string;
       };
+      mark_chat_read: {
+        Args: { p_channel: string };
+        Returns: undefined;
+      };
+      my_companies: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          billing_address: string;
+          can_approve: boolean;
+          company_name: string;
+          gstin: string;
+          id: string;
+        }[];
+      };
       review_deliverable: {
         Args: { p_approve: boolean; p_feedback?: string; p_task_id: string };
         Returns: {
@@ -1185,7 +1384,6 @@ export type Database = {
           description: string;
           due_date: string | null;
           id: string;
-          preview_url: string;
           priority: number;
           project_id: string | null;
           published_at: string | null;

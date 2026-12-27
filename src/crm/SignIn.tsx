@@ -30,7 +30,7 @@ function useGoogleEnabled() {
   return enabled;
 }
 
-export default function SignIn() {
+export default function SignIn({ title, path }: { title: string; path: "/sahit/" | "/client/" }) {
   const sendCode = useServerFn(sendSignInCode);
   const googleEnabled = useGoogleEnabled();
   const [email, setEmail] = useState("");
@@ -77,13 +77,13 @@ export default function SignIn() {
     attempt(async () => {
       const { error: failed } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: `${window.location.origin}/sahit/` },
+        options: { redirectTo: `${window.location.origin}${path}` },
       });
       if (failed) throw failed;
     });
 
   return (
-    <SignInFrame title={sent ? "Enter your code" : "Sign in to the CRM"}>
+    <SignInFrame title={sent ? "Enter your code" : title}>
       <form
         className="space-y-4"
         onSubmit={(e) => {

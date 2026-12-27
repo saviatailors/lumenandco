@@ -6,7 +6,10 @@ const escape = (text: string) =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`).replace(/\n/g, "<br>");
 
 /** Opens the browser's print window, where it can also be saved as a PDF. */
-export function printInvoice(invoice: Invoice, client: Client) {
+export function printInvoice(
+  invoice: Invoice,
+  client: Pick<Client, "company_name" | "billing_address" | "gstin">,
+) {
   const row = (name: string, paise: number, bold = false) =>
     `<tr${bold ? ' class="bold"' : ""}><td colspan="3">${name}</td><td>${formatMoney(paise)}</td></tr>`;
   const paid = paidSoFar(invoice);

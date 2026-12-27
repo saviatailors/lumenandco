@@ -4,6 +4,8 @@ import { supabase } from "@/lib/supabase-client";
 
 export type Member = { id: string; email: string; name: string; role: "owner" | "admin" | "staff" };
 
+export const isAdmin = (member: Member) => member.role !== "staff";
+
 type State =
   | { status: "checking" | "signedOut" }
   | { status: "failed"; message: string }

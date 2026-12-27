@@ -25,7 +25,7 @@ import {
   Section,
   Select,
 } from "../ui";
-import type { Member } from "../useTeamSession";
+import { isAdmin, type Member } from "../useTeamSession";
 
 const TEMPLATES = [
   ["Proposal", "Lumen & Co — Proposal Template.html"],
@@ -39,8 +39,12 @@ export default function SettingsView({ member }: { member: Member }) {
       <PageHeader title="Settings" />
       <Card className="px-5">
         <MyName member={member} />
-        {member.role !== "staff" && <TeamAccess member={member} />}
-        <Services />
+        {isAdmin(member) && (
+          <>
+            <TeamAccess member={member} />
+            <Services />
+          </>
+        )}
         <Section title="Document templates">
           <ul className="flex flex-wrap gap-2">
             {TEMPLATES.map(([name, file]) => (
@@ -176,7 +180,8 @@ function TeamAccess({ member }: { member: Member }) {
         </Button>
       </form>
       <p className="mt-2 text-xs text-neutral-500">
-        Staff can use the whole CRM. Owners and admins can also change this list.
+        Staff see their work, deliverables, chat, leads and clients. Owners and admins also see
+        money and the client portal, and approve work before a client sees it.
       </p>
     </Section>
   );

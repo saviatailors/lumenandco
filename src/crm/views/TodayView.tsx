@@ -96,6 +96,25 @@ export default function TodayView({ open }: { open: Open }) {
           </Loaded>
         </Group>
 
+        <Group title="Waiting for your approval">
+          <Loaded query={tasks}>
+            {(all) => (
+              <Rows
+                empty="No work to approve."
+                rows={all
+                  .filter((t) => t.status === "internal_review")
+                  .map((t) => ({
+                    id: t.id,
+                    main: t.title,
+                    sub: clients.data?.find((c) => c.id === t.client_id)?.company_name ?? "",
+                    end: timeAgo(t.updated_at),
+                    onClick: () => open(t.id, "work"),
+                  }))}
+              />
+            )}
+          </Loaded>
+        </Group>
+
         <Group title="Work due">
           <Loaded query={tasks}>
             {(all) => (

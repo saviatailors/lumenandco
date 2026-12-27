@@ -1,5 +1,19 @@
-export const VIEWS = ["today", "leads", "clients", "work", "money", "website", "settings"] as const;
+export const VIEWS = [
+  "today",
+  "leads",
+  "clients",
+  "portal",
+  "money",
+  "website",
+  "settings",
+  "my",
+  "work",
+  "chat",
+] as const;
 export type View = (typeof VIEWS)[number];
+
+/** Owners and admins only. The database refuses the team's reads here too. */
+export const ADMIN_VIEWS: View[] = ["today", "portal", "money", "website"];
 
 /** What the CRM keeps in the address bar, so a page or record can be linked to. */
 export type CrmSearch = { view?: View; id?: string };

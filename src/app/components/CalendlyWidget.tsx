@@ -26,7 +26,8 @@ export default function CalendlyWidget() {
   const location = useLocation();
   const isAdminRoute =
     location.pathname.startsWith("/sahit") ||
-    location.pathname.startsWith("/delivery");
+    location.pathname.startsWith("/delivery") ||
+    location.pathname.startsWith("/client");
 
   useEffect(() => {
     // Hide the floating widget on internal admin / delivery dashboards

@@ -18,7 +18,7 @@ import {
   Select,
   type Tone,
 } from "../ui";
-import type { Member } from "../useTeamSession";
+import { isAdmin, type Member } from "../useTeamSession";
 import ClientPanel from "./ClientPanel";
 import { monthlyRevenue } from "./TodayView";
 
@@ -95,7 +95,9 @@ export default function ClientsView({
                         <th className="px-4 py-3 font-medium">Client</th>
                         <th className="px-4 py-3 font-medium">Status</th>
                         <th className="hidden px-4 py-3 font-medium sm:table-cell">Contact</th>
-                        <th className="px-4 py-3 text-right font-medium">Monthly</th>
+                        {isAdmin(member) && (
+                          <th className="px-4 py-3 text-right font-medium">Monthly</th>
+                        )}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-neutral-200">
@@ -128,9 +130,11 @@ export default function ClientsView({
                                 {contact?.email || contact?.phone}
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-right tabular-nums">
-                              {monthly ? formatMoney(monthly) : "–"}
-                            </td>
+                            {isAdmin(member) && (
+                              <td className="px-4 py-3 text-right tabular-nums">
+                                {monthly ? formatMoney(monthly) : "–"}
+                              </td>
+                            )}
                           </tr>
                         );
                       })}
