@@ -72,6 +72,7 @@ export function Title({
 
 function LogoStrip() {
   const brands = useSiteBrands();
+  if (brands.length === 0) return null;
   const items = [...brands, ...brands];
   return (
     <section className="mt-8 sm:mt-12 bg-white/70 backdrop-blur-xl rounded-2xl sm:rounded-3xl py-6 overflow-hidden">
@@ -266,12 +267,12 @@ function Process() {
 }
 
 export const REELS = [
-  { src: reel1.url, title: "Paid social reel", subtitle: "1.2M views" },
-  { src: reel2.url, title: "UGC hook test", subtitle: "840K views" },
-  { src: reel3.url, title: "Brand launch", subtitle: "2.1M views" },
-  { src: reel1.url, title: "Performance edit", subtitle: "960K views" },
-  { src: reel2.url, title: "Hook variant B", subtitle: "610K views" },
-  { src: reel3.url, title: "Product film", subtitle: "1.7M views" },
+  { src: reel1.url, title: "Paid social reel" },
+  { src: reel2.url, title: "UGC hook test" },
+  { src: reel3.url, title: "Brand launch" },
+  { src: reel1.url, title: "Performance edit" },
+  { src: reel2.url, title: "Hook variant B" },
+  { src: reel3.url, title: "Product film" },
 ];
 
 export const CREATIVES = [

@@ -1,7 +1,6 @@
 import nodemailer from "nodemailer";
 import fs from "node:fs";
 import path from "node:path";
-import { requireAuth, isAdminEmail } from "@/lib/supabase-admin";
 
 /**
  * Robust environment variable resolver that reads process.env,
@@ -86,8 +85,6 @@ export interface SendMailOptions {
   from?: string;
   replyTo?: string;
   preferredProvider?: "resend" | "smtp";
-  resendApiKey?: string;
-  smtpPass?: string;
 }
 
 /**
@@ -104,11 +101,11 @@ export async function sendEmailMessage(options: SendMailOptions): Promise<{
   const isGmailSender = Boolean(options.from && options.from.includes("@gmail.com"));
   const preferSmtp = options.preferredProvider === "smtp" || isGmailSender;
 
-  const resendApiKey = options.resendApiKey?.trim() || getEnvVar("RESEND_API_KEY");
+  const resendApiKey = getEnvVar("RESEND_API_KEY");
   const verifiedDomainFrom = getEnvVar("RESEND_FROM_EMAIL", "Lumen & Co <hello@lumenandco.in>");
 
   const rawPass =
-    options.smtpPass?.trim() || getEnvVar("SMTP_PASS") || getEnvVar("GMAIL_APP_PASSWORD");
+    getEnvVar("SMTP_PASS") || getEnvVar("GMAIL_APP_PASSWORD");
   const smtpPass = rawPass.replace(/\s+/g, "");
   const smtpHost = getEnvVar("SMTP_HOST", "smtp.gmail.com");
   const smtpPort = Number(getEnvVar("SMTP_PORT", "465"));
@@ -221,5 +218,3 @@ export async function sendEmailMessage(options: SendMailOptions): Promise<{
 
   throw new Error(`Real-time email dispatch failed: ${errors.join(" | ")}`);
 }
-
-export { requireAuth, isAdminEmail };

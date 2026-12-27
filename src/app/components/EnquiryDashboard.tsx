@@ -29,6 +29,8 @@ export const STATUS_LABEL: Record<string, string> = {
   new: "Enquiry received",
   contacted: "Strategist in touch",
   qualified: "Audit & proposal",
+  proposal_sent: "Proposal sent",
+  negotiating: "Agreeing the details",
   won: "Project running",
   lost: "Closed",
 };

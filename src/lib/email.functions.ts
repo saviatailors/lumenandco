@@ -1,82 +1,30 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireAuth } from "@/lib/supabase-admin";
+import { requireTeam } from "@/lib/supabase-admin";
 
-export interface SendMailOptions {
-  to: string | string[];
-  subject: string;
-  html: string;
-  text?: string;
-  from?: string;
-  replyTo?: string;
-  preferredProvider?: "resend" | "smtp";
-}
-
-/**
- * Authenticated Server Function: Real-time custom email dispatch.
- * Guarded by requireAuth middleware to prevent unauthorized spam relay exploitation.
- */
-export const sendRealtimeEmail = createServerFn({ method: "POST" })
-  .middleware([requireAuth])
-  .validator(
-    (data: {
-      to: string;
-      subject: string;
-      html: string;
-      text?: string;
-      from?: string;
-      replyTo?: string;
-      preferredProvider?: "resend" | "smtp";
-      resendApiKey?: string;
-      smtpPass?: string;
-    }) =>
-      z
-        .object({
-          to: z.string().email("Invalid recipient email address").max(120),
-          subject: z.string().min(1, "Subject line is required").max(200),
-          html: z.string().min(1, "HTML content is required").max(50000),
-          text: z.string().max(20000).optional(),
-          from: z.string().max(120).optional(),
-          replyTo: z.string().max(120).optional(),
-          preferredProvider: z.enum(["resend", "smtp"]).optional(),
-          resendApiKey: z.string().max(200).optional(),
-          smtpPass: z.string().max(200).optional(),
-        })
-        .parse(data),
+/** Sends an email a team member wrote in the CRM. */
+export const sendTeamEmail = createServerFn({ method: "POST" })
+  .middleware([requireTeam])
+  .validator((data: { to: string; subject: string; body: string }) =>
+    z
+      .object({
+        to: z.string().trim().email("Enter a valid email address").max(254),
+        subject: z.string().trim().min(1, "Add a subject").max(200),
+        body: z.string().trim().min(1, "Write a message").max(20000),
+      })
+      .parse(data),
   )
   .handler(async ({ data, context }) => {
-    const { sendEmailMessage, isAdminEmail } = await import("./email.server");
-    const claims = (context as { claims?: { email?: string } })?.claims;
-    const userEmail = claims?.email?.toLowerCase();
-    if (!userEmail || !(await isAdminEmail(userEmail))) {
-      throw new Error(
-        "Unauthorized: Only verified Lumen & Co administrators may dispatch real-time emails.",
-      );
-    }
-
-    try {
-      const result = await sendEmailMessage({
-        to: data.to,
-        subject: data.subject,
-        html: data.html,
-        text: data.text,
-        from: data.from,
-        replyTo: data.replyTo,
-        preferredProvider: data.preferredProvider,
-        resendApiKey: data.resendApiKey,
-        smtpPass: data.smtpPass,
-      });
-
-      return {
-        success: true,
-        provider: result.provider,
-        messageId: result.messageId,
-        message: result.message,
-      };
-    } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      throw new Error(`Real-time email dispatch failed: ${errorMessage}`);
-    }
+    const { sendEmailMessage, escapeHtml } = await import("./email.server");
+    await sendEmailMessage({
+      to: data.to,
+      subject: data.subject,
+      text: data.body,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#171717;white-space:pre-wrap">${escapeHtml(data.body)}</div>`,
+      replyTo: context.email,
+      preferredProvider: "smtp",
+    });
+    return { ok: true };
   });
 
 /**

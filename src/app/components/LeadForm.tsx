@@ -15,7 +15,6 @@ import {
   PhoneCall,
 } from "lucide-react";
 import { z } from "zod";
-import { supabase } from "@/lib/supabase-client";
 import { captureInboundLead } from "@/lib/lead-capture";
 import { buildCalendlyUrl, CALENDLY_BRANDED_URL } from "./CalendlyWidget";
 
@@ -119,7 +118,6 @@ export default function LeadFormDialog() {
         budget: v.budget || undefined,
         goal: v.goal || undefined,
         message: v.message || undefined,
-        is_booking: false,
       });
     } catch (err) {
       console.error("Lead form capture error:", err);
@@ -138,19 +136,21 @@ export default function LeadFormDialog() {
     setError(null);
     setSending(true);
 
-    if (values.name.trim() || values.email.trim()) {
+    // Only worth keeping if there's a way to reach them. Calendly asks for the
+    // rest, so a problem here shouldn't stop the booking.
+    if (z.string().email().safeParse(values.email.trim()).success) {
       try {
         await captureInboundLead({
-          name: values.name.trim() || "Website Visitor",
-          email: values.email.trim() || "visitor@calendly.com",
-          phone: values.phone?.trim() || undefined,
-          company: values.company?.trim() || undefined,
-          website: values.website?.trim() || undefined,
-          budget: values.budget?.trim() || undefined,
-          goal: "30-min Strategy Call (Calendly)",
-          message: values.message?.trim() || "Requested 30-min growth strategy audit meeting via Calendly.",
-          scheduled_meeting_date: "Pending Calendly Selection",
-          is_booking: true,
+          name: values.name.trim() || values.email.trim(),
+          email: values.email,
+          phone: values.phone || undefined,
+          company: values.company || undefined,
+          website: values.website || undefined,
+          budget: values.budget || undefined,
+          goal: "Strategy call",
+          message: ["Went to Calendly to pick a time.", values.message.trim()]
+            .filter(Boolean)
+            .join("\n"),
         });
       } catch (err) {
         console.warn("Booking lead capture error:", err);

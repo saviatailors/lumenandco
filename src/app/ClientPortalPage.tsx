@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import LiveBackgroundVideo from "./components/LiveBackgroundVideo";
 import {
@@ -51,7 +50,7 @@ import {
   Check,
 } from "lucide-react";
 
-import { getMyEnquiries, generateLeadsCsv, buildConsentAuditRecord, buildLoginHistoryRecord } from "@/lib/client-portal.functions";
+import { generateLeadsCsv, buildConsentAuditRecord, buildLoginHistoryRecord } from "@/lib/client-portal.functions";
 import ClientLayoutShell, { ClientTab } from "./components/ClientLayoutShell";
 import RigidGlassMetricCard from "./components/ui/RigidGlassMetricCard";
 import DocumentVaultView from "./components/DocumentVaultView";
@@ -74,7 +73,6 @@ import {
 } from "@/lib/lumenandco.types";
 
 export default function ClientPortalPage() {
-  const fetchMine = useServerFn(getMyEnquiries);
   const toast = useToast();
 
   // Auth State
