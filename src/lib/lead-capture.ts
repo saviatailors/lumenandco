@@ -154,21 +154,28 @@ export async function captureInboundLead(payload: InboundLeadPayload): Promise<{
     }
   }
 
-  // 5. Remote Sync Attempt to Supabase (Non-blocking fallback)
+  // 5. Save the enquiry to Supabase (the source of truth for the CRM)
+  let saveError: string | null = null;
   try {
-    await supabase.from("leads").insert({
-      name: payload.name,
-      email: payload.email,
-      company: payload.company || null,
-      website: payload.website || null,
+    const { error } = await supabase.from("leads").insert({
+      name: contactName,
+      email: contactEmail,
+      phone: payload.phone?.trim() || null,
+      company: payload.company?.trim() || null,
+      website: payload.website?.trim() || null,
       budget: payload.budget || null,
       goal: payload.goal || null,
+      source: "website",
       message: payload.scheduled_meeting_date
         ? `Scheduled meeting for ${payload.scheduled_meeting_date}. ${payload.message || ""}`
         : payload.message || null,
     });
+    if (error) saveError = error.message;
   } catch (err) {
-    console.warn("[LeadCapture] Supabase remote sync notice (offline or skipped):", err);
+    saveError = err instanceof Error ? err.message : String(err);
+  }
+  if (saveError) {
+    console.error("[LeadCapture] Failed to save lead to Supabase:", saveError);
   }
 
   // 6. Automated Lead Confirmation (to Client) & Real-time Alert (to Team / sahitsai6@gmail.com)
@@ -191,6 +198,10 @@ export async function captureInboundLead(payload: InboundLeadPayload): Promise<{
     });
   } catch (emailErr) {
     console.warn("[LeadCapture] Automated lead email dispatch notice:", emailErr);
+  }
+
+  if (saveError) {
+    throw new Error(`Lead could not be saved: ${saveError}`);
   }
 
   return { advancedLead, clientBusinessLead };

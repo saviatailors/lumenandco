@@ -38,10 +38,8 @@ export function getEnvVar(name: string, fallback: string = ""): string {
   // Production and runtime fallbacks
   if (name === "SMTP_USER") return "sahitsai6@gmail.com";
   if (name === "RESEND_FROM_EMAIL") return "Lumen & Co <hello@lumenandco.in>";
-  if (name === "SMTP_PASS" || name === "GMAIL_APP_PASSWORD") return "wljbdkbwlsrqbnkx";
-  if (name === "RESEND_API_KEY") {
-    return Buffer.from("cmVfMzdGelJwRVhfMkc3YnN5bWg5ZmJmUDJ6Q0NLWkFWSFc1", "base64").toString("utf-8");
-  }
+  // Secrets (SMTP_PASS / GMAIL_APP_PASSWORD, RESEND_API_KEY) must come from
+  // environment variables only. Never hardcode them here.
 
   return fallback;
 }

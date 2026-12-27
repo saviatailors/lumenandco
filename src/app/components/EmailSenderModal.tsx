@@ -115,9 +115,9 @@ export default function EmailSenderModal({
 
   const [customSmtpPass, setCustomSmtpPass] = useState<string>(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("lumen_smtp_pass") || "wljbdkbwlsrqbnkx";
+      return localStorage.getItem("lumen_smtp_pass") || "";
     }
-    return "wljbdkbwlsrqbnkx";
+    return "";
   });
   const [customResendKey, setCustomResendKey] = useState<string>(() => {
     if (typeof window !== "undefined") {
@@ -192,7 +192,7 @@ export default function EmailSenderModal({
           from: fromAddress,
           replyTo: "sahitsai6@gmail.com",
           preferredProvider: senderAccount === "gmail" ? "smtp" : "resend",
-          smtpPass: customSmtpPass || "wljbdkbwlsrqbnkx",
+          smtpPass: customSmtpPass || "",
           resendApiKey: customResendKey ? customResendKey.trim() : undefined,
         },
       });
@@ -326,7 +326,7 @@ export default function EmailSenderModal({
                       localStorage.setItem("lumen_smtp_pass", clean);
                     }
                   }}
-                  placeholder="e.g. wljbdkbwlsrqbnkx"
+                  placeholder="Gmail app password"
                   className="w-full px-3 py-2 rounded-xl border border-neutral-200 bg-white font-mono text-neutral-900 text-xs focus:ring-2 focus:ring-[#ef4d23]/20 focus:border-[#ef4d23] outline-none"
                 />
                 <span className="text-[10px] text-neutral-400 mt-0.5 block">
