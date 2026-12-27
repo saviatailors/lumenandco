@@ -65,7 +65,7 @@ function UsHubPage() {
       metrics={[
         { value: "From $600", label: "Monthly US Plans", sub: "predictable fixed retainers" },
         { value: "US Hours", label: "Dedicated Call Windows", sub: "EST / CST / PST availability" },
-        { value: "70%", label: "Average Payroll Savings", sub: "vs domestic US agency rates" },
+        { value: "Fixed", label: "Monthly Pricing", sub: "no surprise invoices" },
         { value: "24/7", label: "Overnight Production Cycles", sub: "brief in evening, review in morning" },
       ]}
       problemTitle="Domestic US Agency Fees Are Strangling Growth"
@@ -76,7 +76,7 @@ function UsHubPage() {
         "Slow creative delivery where simple video revisions take 10+ business days",
         "Lack of transparency on ad spend margins and closed-door attribution",
       ]}
-      solutionTitle="Top 1% Indian Creative Talent Embedded in Your Business"
+      solutionTitle="A Senior Indian Creative Team Embedded in Your Business"
       solutionDescription="Get direct access to senior motion designers, direct-response copywriters, and performance media buyers who operate as an agile extension of your company."
       solutionPoints={[
         {

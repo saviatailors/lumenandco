@@ -5,16 +5,16 @@ import { buildSeoMeta } from "@/lib/seo";
 export const Route = createFileRoute("/work")({
   head: () =>
     buildSeoMeta({
-      title: "Case Studies & Client Results | Lumen & Co",
+      title: "Our Work & 90-Day Plans | Lumen & Co",
       description:
-        "Real case studies: 4.4x blended ROAS, 51% lower demo costs and 164% organic growth for DTC, SaaS and clinics in India and the US.",
+        "Video, Gen AI ads, creatives, SEO and automation from Lumen & Co, with the 90-day plans we run for D2C, SaaS, clinics and local businesses.",
       canonicalPath: "/work/",
       keywords: [
         "digital marketing case studies",
         "performance marketing results",
-        "e-commerce ROAS case study",
+        "Gen AI marketing agency portfolio",
         "video editing portfolio",
-        "med spa marketing results",
+        "90-day marketing plan",
       ],
       breadcrumbs: [
         { name: "Home", item: "/" },

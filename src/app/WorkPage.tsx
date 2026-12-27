@@ -50,54 +50,54 @@ const SERVICES = [
 
 const PROJECTS = [
   {
-    brand: "Northbeam Outdoors",
-    sector: "DTC retail",
-    scope: "Paid social, creative studio, CRO",
-    headline: "From one hero product to a full catalogue engine",
-    body: "We rebuilt the creative pipeline around weekly hook testing and rewrote the top three landing pages. Blended ROAS moved from 1.9x to 4.4x in five months while spend tripled.",
+    brand: "D2C and e-commerce brands",
+    sector: "Sample 90-day plan",
+    scope: "Paid social, Gen AI creative, CRO",
+    headline: "Fresh creative every week, tested against real sales",
+    body: "We start with a tracking audit so every sale is counted, then ship new AI-assisted video and static ads each week and fix the landing pages that leak buyers. You see the numbers every Monday.",
     metrics: [
-      { v: "4.4x", l: "blended ROAS" },
-      { v: "+212%", l: "revenue YoY" },
-      { v: "-38%", l: "cost per order" },
+      { v: "Week 1", l: "tracking audit" },
+      { v: "Weekly", l: "new ad creatives" },
+      { v: "Monday", l: "results report" },
     ],
     img: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&h=800&fit=crop",
   },
   {
-    brand: "Fable Studio",
-    sector: "B2B SaaS",
+    brand: "B2B and SaaS companies",
+    sector: "Sample 90-day plan",
     scope: "Paid search, analytics, content",
     headline: "Pipeline instead of raw lead volume",
-    body: "Search was rebuilt around high-intent clusters and wired to CRM revenue, so bidding chased qualified pipeline rather than form fills. Cost per qualified demo halved in one quarter.",
+    body: "Search campaigns are built around high-intent terms and connected to your CRM, so we optimise for qualified demos rather than form fills. Content and AI-search work run alongside.",
     metrics: [
-      { v: "-51%", l: "cost per demo" },
-      { v: "3.2x", l: "pipeline growth" },
-      { v: "68%", l: "MQL to SQL rate" },
+      { v: "CRM", l: "connected tracking" },
+      { v: "Intent", l: "keyword clusters" },
+      { v: "Monthly", l: "pipeline review" },
     ],
     img: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&h=800&fit=crop",
   },
   {
-    brand: "Kite & Co",
-    sector: "Hospitality group",
-    scope: "SEO, brand & PR, local search",
-    headline: "Owning local search across nine venues",
-    body: "A technical clean-up, location pages and a digital PR push lifted non-brand organic traffic and filled midweek covers without discounting.",
+    brand: "Clinics, restaurants and local services",
+    sector: "Sample 90-day plan",
+    scope: "Local SEO, Google Maps, reviews",
+    headline: "Show up when nearby customers search",
+    body: "We set up and optimise your Google Business Profile, build a page for each service and location, and automate review requests so your Maps listing keeps getting stronger.",
     metrics: [
-      { v: "+164%", l: "organic traffic" },
-      { v: "#1", l: "for 27 local terms" },
-      { v: "+29%", l: "midweek covers" },
+      { v: "GBP", l: "profile optimised" },
+      { v: "1 page", l: "per service & area" },
+      { v: "Auto", l: "review requests" },
     ],
     img: "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&h=800&fit=crop",
   },
   {
-    brand: "Lumen Health",
-    sector: "Subscription wellness",
-    scope: "Full-funnel media, creative, retention",
-    headline: "Cutting churn while scaling acquisition",
-    body: "Creative was segmented by motivation rather than demographic, and onboarding emails were rewritten around first-week wins. Subscriber payback dropped under two months.",
+    brand: "Subscription and service businesses",
+    sector: "Sample 90-day plan",
+    scope: "Ads, AI automation, retention",
+    headline: "Stop losing the leads you already paid for",
+    body: "Every enquiry gets an instant WhatsApp or email reply, follow-ups run automatically, and onboarding messages are rewritten so new customers stay. Ads then scale on top of a funnel that holds.",
     metrics: [
-      { v: "1.8 mo", l: "payback period" },
-      { v: "-24%", l: "month-2 churn" },
-      { v: "+96%", l: "new subscribers" },
+      { v: "< 1 min", l: "lead reply time" },
+      { v: "2–4 wks", l: "automation live" },
+      { v: "You own", l: "every workflow" },
     ],
     img: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=1200&h=800&fit=crop",
   },
@@ -150,17 +150,17 @@ export default function WorkPage() {
                   fontWeight: 400,
                 }}
               >
-                results
+                plans
               </span>{" "}
-              we can prove
+              you can check
             </h1>
 
             <p
               className="mt-4 sm:mt-6 max-w-2xl text-neutral-700 px-2 animate-fade-in"
               style={{ fontSize: "clamp(13px, 3.5vw, 16px)", animationDelay: "160ms" }}
             >
-              Six disciplines under one roof, and the projects where they compounded
-              into real revenue.
+              Six disciplines under one roof, and the 90-day plans we run for each
+              kind of business. Client case studies will be added here as they are approved.
             </p>
 
             <button
@@ -218,8 +218,8 @@ export default function WorkPage() {
         id="projects"
         className="scroll-mt-4 mt-3 sm:mt-4 bg-white/70 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-10"
       >
-        <Eyebrow>Past projects</Eyebrow>
-        <Title lead="Case studies with" italic="numbers" tail="attached" />
+        <Eyebrow>How we work</Eyebrow>
+        <Title lead="What your first" italic="90 days" tail="look like" />
 
         <div className="mt-8 flex flex-col gap-4">
           {PROJECTS.map((p, i) => (
@@ -233,7 +233,7 @@ export default function WorkPage() {
               >
                 <img
                   src={p.img}
-                  alt={`${p.brand} campaign work`}
+                  alt={`Marketing for ${p.brand}`}
                   className="w-full h-56 sm:h-72 lg:h-full object-cover bg-neutral-200"
                   loading="lazy"
                 />
@@ -342,7 +342,7 @@ export default function WorkPage() {
             lineHeight: 1.1,
           }}
         >
-          Want results like these{" "}
+          Want a plan like this{" "}
           <span
             style={{
               fontFamily: "'Instrument Serif', serif",

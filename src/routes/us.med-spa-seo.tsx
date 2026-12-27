@@ -63,9 +63,9 @@ function MedSpaSeoPage() {
       targetMarket="US"
       metrics={[
         { value: "Top 3", label: "Google Maps Local Pack Target", sub: "for primary treatment keywords" },
-        { value: "+180%", label: "Average Local Inbound Calls", sub: "after full GBP and citation audit" },
+        { value: "Full", label: "GBP & Citation Audit", sub: "in the first month" },
         { value: "45 Days", label: "Timeline to Initial Keyword Movement", sub: "across local geographic grids" },
-        { value: "100%", label: "HIPAA Compliant SEO Strategies", sub: "zero private patient data exposure" },
+        { value: "No", label: "Patient Data Used", sub: "privacy-first SEO" },
       ]}
       problemTitle="Invisible on Google Maps While Competitors Book Out"
       problemDescription="When patients in your city search for 'best Botox near me' or 'lip filler clinic', do they see your practice or the med spa down the street? If your Google Business Profile is incomplete, lacks review velocity, or your website only has a single generic 'Services' page, you are handing hundreds of thousands of dollars in high-margin procedures to local competitors."

@@ -61,10 +61,10 @@ function GenAiAdsPage() {
       heroSubtitle="As a leading Gen AI ad agency in India, Lumen & Co engineers scroll-stopping AI video ads, hyper-realistic UGC hooks, and multi-variant creative assets that lower customer acquisition cost for brands in India and the US."
       targetMarket="India"
       metrics={[
-        { value: "4.1x", label: "Median Blended ROAS", sub: "across active DTC accounts" },
+        { value: "Human", label: "Creative Direction", sub: "every AI asset is reviewed" },
         { value: "5 Days", label: "Turnaround to First Variant", sub: "from concept to live ads" },
-        { value: "-42%", label: "Creative Production Cost", sub: "vs physical studio shoots" },
-        { value: "10x", label: "Weekly Hook Testing Capacity", sub: "for rapid algorithmic learning" },
+        { value: "No shoot", label: "Needed to Start", sub: "products, models and scenes made with AI" },
+        { value: "10+", label: "Hooks per Offer", sub: "so winners are found before scaling" },
       ]}
       problemTitle="Why Traditional Ad Production Fails in 2026"
       problemDescription="Ad fatigue hits ad sets in less than 14 days. Physical studio shoots take 4 to 6 weeks, cost thousands of dollars, and deliver only 3 or 4 static angles. When Meta's algorithm penalizes creative repetition, brands experience sudden CAC spikes and stalled revenue."

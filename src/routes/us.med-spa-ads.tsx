@@ -62,10 +62,10 @@ function MedSpaAdsPage() {
       heroSubtitle="Lumen & Co engineers high-converting Facebook and Instagram ad campaigns for US medical spas, combining policy-compliant video creatives, local zip code targeting, and instant 2-minute SMS follow-ups to fill your consultation schedule."
       targetMarket="US"
       metrics={[
-        { value: "$28–$45", label: "Average Cost Per Consultation", sub: "for Botox and dermal fillers" },
-        { value: "0 Bans", label: "Policy Compliance Record", sub: "100% compliant medical ad copy" },
+        { value: "Treatment", label: "Specific Campaigns", sub: "Botox, fillers, laser and more" },
+        { value: "Policy-safe", label: "Medical Ad Copy", sub: "written for Meta healthcare rules" },
         { value: "2 Mins", label: "Automated Lead Response Time", sub: "capturing patients before they bounce" },
-        { value: "4.2x", label: "Average First-Month ROAS", sub: "based on consultation cash collected" },
+        { value: "Weekly", label: "Results Report", sub: "cost per consultation tracked" },
       ]}
       problemTitle="Stop Burning Ad Spend on Unqualified Leads"
       problemDescription="Most agencies generate 50 leads that turn out to be disconnected numbers, people who thought treatment was free, or prospects who ghost when you call. Low-quality leads burn out your front desk staff and waste marketing dollars."

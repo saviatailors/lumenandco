@@ -46,7 +46,7 @@ export const Route = createFileRoute("/services/creatives")({
         {
           question: "How do carousels perform compared to static images?",
           answer:
-            "Carousels frequently achieve 2x to 3x higher dwell time on LinkedIn and Instagram because they invite tactile interaction. For e-commerce and B2B SaaS, breakdown carousels often deliver our lowest cost-per-lead.",
+            "Carousels tend to hold attention longer on LinkedIn and Instagram because people swipe through them. For e-commerce and B2B SaaS, breakdown carousels are often among the lowest cost-per-lead.",
         },
       ],
     }),
@@ -61,9 +61,9 @@ function CreativesPage() {
       heroSubtitle="As a dedicated social media creatives agency in India, Lumen & Co designs high-converting static ads, swipeable educational carousels, and conversion-focused brand graphics delivered on a predictable weekly cadence for ambitious brands."
       targetMarket="India"
       metrics={[
-        { value: "3.2x", label: "Higher Click-Through Rates", sub: "vs generic agency templates" },
+        { value: "20–60+", label: "Assets a Month", sub: "depending on your plan" },
         { value: "Weekly", label: "Asset Delivery Cycles", sub: "constant pipeline of fresh creative" },
-        { value: "+64%", label: "Average Carousel Dwell Time", sub: "driving platform algorithmic reach" },
+        { value: "On-brand", label: "Fonts, Colours & Tone", sub: "set up during onboarding" },
         { value: "100%", label: "Custom Direct-Response Copy", sub: "researched for your audience" },
       ]}
       problemTitle="Pretty Graphics Don't Pay the Bills"
@@ -151,7 +151,7 @@ function CreativesPage() {
         {
           question: "How do carousels perform compared to static images?",
           answer:
-            "Carousels frequently achieve 2x to 3x higher dwell time on LinkedIn and Instagram because they invite tactile interaction. For e-commerce and B2B SaaS, breakdown carousels often deliver our lowest cost-per-lead.",
+            "Carousels tend to hold attention longer on LinkedIn and Instagram because people swipe through them. For e-commerce and B2B SaaS, breakdown carousels are often among the lowest cost-per-lead.",
         },
       ]}
       relatedLinks={[

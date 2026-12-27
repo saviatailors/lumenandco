@@ -62,9 +62,9 @@ function PerformanceAdsPage() {
       heroSubtitle="As a data-driven Meta & Google ads agency in India, Lumen & Co manages paid search and social campaigns built around cash flow, profit margins, and verifiable revenue rather than vanity impressions."
       targetMarket="India"
       metrics={[
-        { value: "$48M", label: "Ad Spend Managed", sub: "across Meta, Google and TikTok" },
-        { value: "-38%", label: "Average Cost Per Acquisition", sub: "achieved in first 90 days" },
-        { value: "4.4x", label: "Peak Blended ROAS", sub: "for scaled D2C partners" },
+        { value: "Meta, Google", label: "& TikTok Ads", sub: "one team for every channel" },
+        { value: "Weekly", label: "Creative Tests", sub: "fresh ads before old ones tire" },
+        { value: "Your", label: "Ad Accounts", sub: "you own the accounts and the data" },
         { value: "100%", label: "Server-Side CAPI Tracking", sub: "ensuring accurate attribution" },
       ]}
       problemTitle="Wasting Budget on Clicks that Never Buy"
@@ -156,7 +156,7 @@ function PerformanceAdsPage() {
         },
       ]}
       relatedLinks={[
-        { label: "Check Full Case Studies & ROAS", href: "/work/", badge: "Case Studies" },
+        { label: "See Our Work & 90-Day Plans", href: "/work/", badge: "Our Work" },
         { label: "Analytics & CRO Services", href: "/services/analytics-cro/", badge: "Service" },
         { label: "Digital Marketing Cost Guide", href: "/blog/digital-marketing-agency-cost-in-india-2026/", badge: "Blog" },
       ]}

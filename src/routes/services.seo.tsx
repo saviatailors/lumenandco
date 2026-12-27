@@ -62,7 +62,7 @@ function SeoPage() {
       heroSubtitle="Lumen & Co provides transparent, high-ROI SEO services in India for small businesses, modern DTC brands, and local service companies looking to generate qualified inbound leads from organic search."
       targetMarket="India"
       metrics={[
-        { value: "+164%", label: "Average Organic Traffic Growth", sub: "across 6-month client engagements" },
+        { value: "SEO + GEO", label: "Google & AI Search", sub: "ChatGPT, Gemini and AI Overviews" },
         { value: "Top 3", label: "Local 3-Pack Target Ranking", sub: "for targeted service queries" },
         { value: "0", label: "Toxic PBN or Spam Links", sub: "100% white-hat algorithmic safety" },
         { value: "100%", label: "Transparent Search Console Data", sub: "monthly non-branded click reports" },
