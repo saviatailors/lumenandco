@@ -24,6 +24,192 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "digital-marketing-cost-in-vizag-2026",
+    title: "Digital Marketing Cost in Vizag (2026): What Visakhapatnam Businesses Pay",
+    seoTitle: "Digital Marketing Cost in Vizag (2026 Prices)",
+    metaDescription:
+      "What digital marketing costs in Vizag in 2026: social media, SEO, websites, ads and full-service retainers in INR, plus what to budget for ad spend.",
+    primaryKeyword: "digital marketing cost in Vizag",
+    author: "Sahit Sai Pothala",
+    publishDate: "2026-12-28T10:00:00+05:30",
+    displayDate: "December 28, 2026",
+    readingTime: "6 min read",
+    market: "India",
+    section: "Visakhapatnam",
+    summary:
+      "Real 2026 price ranges for social media, SEO, websites, ads and full-service marketing in Visakhapatnam, and how to budget for a local business.",
+    directAnswer:
+      "In Vizag, social media management usually costs ₹10,000 to ₹30,000 a month, local SEO ₹6,000 to ₹25,000 a month, a basic website ₹12,000 to ₹35,000 one-time, and full-service marketing ₹20,000 to ₹1,00,000 a month. Ad spend is paid separately to Meta or Google; plan at least ₹15,000 a month for local campaigns.",
+    relatedServiceUrl: "/locations/visakhapatnam/",
+    relatedServiceLabel: "See Lumen & Co in Vizag",
+    content: `
+## How much does digital marketing cost in Vizag?
+
+**Short answer:** most Visakhapatnam businesses spend between ₹10,000 and ₹1,00,000 a month on agency fees, plus their ad budget. Where you land depends on how much content you need, how many channels you run and whether lead follow-up is included.
+
+These ranges come from prices that Vizag agencies publish on their own sites and on directories such as [ThreeBestRated](https://threebestrated.in/advertisement-agencies-in-visakhapatnam-ap), and from the ranges quoted in local guides by [IIM Skills](https://iimskills.com/top-15-digital-marketing-agencies-in-vishakhapatnam) and [IIDE](https://iide.co/blog/digital-marketing-services-in-vizag/). Checked in December 2026.
+
+---
+
+## Price ranges by service
+
+| Service | Typical Vizag price | What it usually covers |
+|---|---|---|
+| Social media management | ₹10,000 – ₹30,000 / month | 12–20 posts, a few reels, basic ad setup |
+| Local SEO | ₹6,000 – ₹25,000 / month | Google Business Profile, local pages, reviews, citations |
+| Website | ₹12,000 – ₹35,000+ one-time | Static or WordPress site; e-commerce costs more |
+| Video and ad films | ₹15,000 per reel batch to ₹1,50,000+ per film | Reels, corporate videos, ad films |
+| Full-service marketing | ₹20,000 – ₹1,00,000 / month | Content, ads, SEO and reporting together |
+| Ad spend (paid to Meta or Google) | ₹15,000+ / month | Our suggested minimum for a local campaign |
+
+---
+
+## Why two agencies quote such different prices
+
+- **Posts vs results.** A ₹10,000 plan is usually a set number of designed posts. It rarely includes ads management, reels or anyone answering your leads.
+- **Video.** Reels and ad videos take the most time. Plans with weekly video cost more but tend to bring more enquiries.
+- **Ads management.** Running Meta and Google ads well means testing new creatives every week. That is real work and is usually priced separately or as a percentage of spend.
+- **Follow-up.** Many leads in Vizag come in on WhatsApp and Instagram DMs. An agency that sets up instant replies and follow-up saves leads you are already paying for.
+
+---
+
+## What to budget, by type of business
+
+| Business | Sensible monthly budget (fees + ads) | Focus |
+|---|---|---|
+| Clinic or dental practice | ₹35,000 – ₹80,000 | Google Maps, reviews, treatment reels, WhatsApp booking |
+| Restaurant or cafe | ₹25,000 – ₹60,000 | Reels, Instagram, review requests, weekday offers |
+| Real estate project | ₹80,000 – ₹3,00,000 | Meta lead ads, walkthrough videos, fast follow-up |
+| School or coaching centre | ₹40,000 – ₹1,50,000 in admission season | Search ads, reels, lead follow-up |
+| Retail showroom | ₹30,000 – ₹80,000 | Local radius ads, festival campaigns, WhatsApp catalogue |
+
+These are starting points, not quotes. Spend more in your busy season and less in quiet months.
+
+---
+
+## How to get more for the same budget
+
+1. Fix your Google Business Profile first. It is free and brings the highest-intent local customers.
+2. Spend on video before more static posts.
+3. Target the areas your customers live in, not all of Andhra Pradesh.
+4. Reply to every lead within minutes. Speed matters more than a slightly cheaper cost per lead.
+5. Ask for a weekly report on calls, forms and messages, not likes.
+
+---
+
+## What Lumen & Co charges
+
+Lumen & Co plans start at ₹45,000 a month for creative and reels, and ₹85,000 a month for creative plus Meta and Google ads management. They include Gen AI production, weekly creative tests and lead follow-up. See [our Vizag page](/locations/visakhapatnam/), the full [pricing](/pricing/), or read [how to choose an agency in Vizag](/blog/how-to-choose-a-digital-marketing-agency-in-vizag/).
+`,
+    faqs: [
+      {
+        question: "What is the cheapest way to start digital marketing in Vizag?",
+        answer:
+          "Set up and complete your free Google Business Profile, ask happy customers for reviews, and post one short reel a week. Then add a small local ad budget of around ₹15,000 a month.",
+      },
+      {
+        question: "Is ad spend included in agency fees?",
+        answer:
+          "Usually not. Ad spend is paid directly to Meta or Google from your own card. The agency fee covers planning, creatives and management.",
+      },
+      {
+        question: "Should I pay yearly or monthly?",
+        answer:
+          "Monthly is safer for a new agency. A 90-day starting period is fair, because ads and SEO need time, but avoid long lock-ins before you see results.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-choose-a-digital-marketing-agency-in-vizag",
+    title: "How to Choose a Digital Marketing Agency in Vizag: 10 Questions to Ask",
+    seoTitle: "How to Choose a Marketing Agency in Vizag",
+    metaDescription:
+      "Choosing a digital marketing agency in Vizag? 10 questions to ask, red flags to avoid, and how to compare Visakhapatnam agencies on results, not posts.",
+    primaryKeyword: "digital marketing agency in Vizag",
+    author: "Sahit Sai Pothala",
+    publishDate: "2026-12-28T11:00:00+05:30",
+    displayDate: "December 28, 2026",
+    readingTime: "6 min read",
+    market: "India",
+    section: "Visakhapatnam",
+    summary:
+      "A practical checklist for Visakhapatnam business owners comparing agencies: what to ask, what to check and the red flags that waste money.",
+    directAnswer:
+      "Choose a Vizag digital marketing agency that shows real results for businesses like yours, makes reels and ads (not just posts), knows local SEO and Google Maps, replies to your leads fast, reports weekly on calls and enquiries, and lets you own your ad accounts and data. Avoid fixed 'posts per month' plans with no ads or reporting.",
+    relatedServiceUrl: "/locations/visakhapatnam/",
+    relatedServiceLabel: "See Lumen & Co in Vizag",
+    content: `
+## What makes a good digital marketing agency in Vizag?
+
+**Short answer:** proof of results for a business like yours, video and ads skills, local Google Maps know-how, fast lead follow-up and honest weekly reporting. A nice office or a long list of services matters much less.
+
+Visakhapatnam has hundreds of agencies and freelancers, from web development firms that also do marketing to outdoor advertising companies that added social media. Many look similar online, so compare them on the questions below.
+
+---
+
+## 10 questions to ask before you sign
+
+1. **Can you show results for a business like mine in Vizag or Andhra Pradesh?** Ask for numbers: calls, leads or sales, not likes.
+2. **Will you make reels and video ads, or only designed posts?** Video brings far more reach on Instagram and Facebook today.
+3. **Do you run Meta and Google ads yourselves?** Ask how often they test new creatives.
+4. **How will you get me on Google Maps?** They should talk about your Google Business Profile, reviews and local pages.
+5. **Can you make content in Telugu and English?** Many Vizag customers respond better to Telugu.
+6. **What happens when a lead comes in?** Who replies on WhatsApp, and how fast?
+7. **What will you report on every week?** Expect calls, forms, messages and cost per lead.
+8. **Will the ad accounts, page and website be in my name?** They should be. Never let an agency own them.
+9. **Who will I actually work with?** Meet the person running your account, not just a salesperson.
+10. **What is the minimum contract?** 90 days is fair; a year upfront is a risk.
+
+---
+
+## Red flags
+
+- Fixed "30 posts a month" plans with no ads, video or reporting
+- Promises of "page 1 on Google in 30 days"
+- Buying followers or likes
+- No access to your own ad account or analytics
+- No written plan after the first call
+
+---
+
+## Local agency vs online agency
+
+| | Office in Vizag | Online-first agency |
+|---|---|---|
+| In-person meetings | Easy | By arrangement or video call |
+| Price | Often lower for basic posting | Usually higher, with more video and ads |
+| Content shoots | Local team | Phone footage, local crews or Gen AI |
+| Reach beyond Vizag | Mostly local clients | Often also serves other cities and countries |
+
+Both can work. What matters is whether they bring you customers and report honestly.
+
+---
+
+## How to compare 2 or 3 agencies
+
+Give each the same brief: your business, your best customers, your budget and your goal for the next 90 days. Then compare their plans side by side on what they will make, which channels they will run, how they will follow up leads and what they will report. Choose the one with the clearest plan, not the longest list of services.
+
+Lumen & Co is a Gen AI marketing agency founded in Visakhapatnam that works fully online. See [our Vizag page](/locations/visakhapatnam/), read [what digital marketing costs in Vizag](/blog/digital-marketing-cost-in-vizag-2026/), or [book a free call](/contact/).
+`,
+    faqs: [
+      {
+        question: "Is it better to hire a freelancer or an agency in Vizag?",
+        answer:
+          "A freelancer can be cheaper for one skill, such as design or SEO. An agency is better when you need content, ads and follow-up working together.",
+      },
+      {
+        question: "How long before I see results?",
+        answer:
+          "Ads can bring enquiries in the first 2 to 4 weeks. Google Maps and SEO usually take 2 to 6 months to build.",
+      },
+      {
+        question: "Do I need an agency with an office in Vizag?",
+        answer:
+          "Not necessarily. Many agencies work online and meet by video call. Judge them on results, communication and reporting.",
+      },
+    ],
+  },
+  {
     slug: "ai-marketing-automation-workflows-for-small-business",
     title: "AI Marketing Automation: 7 Workflows That Stop Small Businesses Losing Leads",
     seoTitle: "AI Marketing Automation: 7 Workflows for SMBs",
