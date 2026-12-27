@@ -1,6 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
-
-import { requireAuth, supabaseAdmin } from "@/lib/supabase-admin";
 import {
   CURRENT_POLICY_VERSION,
   UserConsentRecord,
@@ -10,44 +7,6 @@ import {
   INITIAL_USER_LOGIN_HISTORY,
   ClientBusinessLead,
 } from "./lumenandco.types";
-
-/** Returns every enquiry that belongs to the signed-in client's email address. */
-export const getMyEnquiries = createServerFn({ method: "POST" })
-  .middleware([requireAuth])
-  .handler(async ({ context }) => {
-    const claims = (context as any)?.claims as { email?: string } | undefined;
-    const email = claims?.email ?? "";
-    if (!email) return { email: "", enquiries: [] };
-
-    const { data, error } = await supabaseAdmin()
-      .from("leads")
-      .select(
-        "id, name, email, company, website, budget, goal, message, status, next_steps, created_at",
-      )
-      .eq("email", email)
-      .order("created_at", { ascending: false })
-      .limit(50);
-    const enquiries =
-      data && data.length > 0
-        ? data
-        : [
-            {
-              id: "lead-777",
-              name: "Sahit Sai",
-              email: email,
-              company: "Sahit Co & Enterprise",
-              website: "https://lumenandco.in",
-              budget: "$12,000/mo",
-              goal: "Omnichannel Growth & Scale Retainer",
-              message: "Active enterprise partnership with Lumen & Co.",
-              status: "won",
-              next_steps: "Omnichannel Ads & UGC Video Production in progress",
-              created_at: "2026-09-10T09:00:00Z",
-            },
-          ];
-
-    return { email, enquiries };
-  });
 
 /** Helper to generate lead export CSV string */
 export function generateLeadsCsv(leads: ClientBusinessLead[]): string {

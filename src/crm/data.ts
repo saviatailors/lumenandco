@@ -1,0 +1,261 @@
+// Everything the CRM reads and writes. It talks to Supabase as the signed-in
+// team member, so the database's own access rules decide what is allowed.
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/lib/supabase-client";
+import type { Database } from "@/integrations/supabase/types";
+import { useToast } from "@/app/components/ui/Toast";
+
+type Tables = Database["public"]["Tables"];
+type TableName = keyof Tables;
+export type Row<T extends TableName> = Tables[T]["Row"];
+export type NewRow<T extends TableName> = Tables[T]["Insert"];
+export type Patch<T extends TableName> = Tables[T]["Update"];
+
+function unwrap<T>(result: { data: T; error: { message: string } | null }): NonNullable<T> {
+  if (result.error) throw new Error(result.error.message);
+  return result.data as NonNullable<T>;
+}
+
+/** Supabase returns at most 1,000 rows at a time, so ask until there are none left. */
+async function everyRow<T>(
+  page: (
+    from: number,
+    to: number,
+  ) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (;;) {
+    const next = unwrap(await page(rows.length, rows.length + 999));
+    rows.push(...next);
+    if (next.length < 1000) return rows;
+  }
+}
+
+const list = <T>(key: string, load: () => Promise<T>) => ({
+  queryKey: ["crm", key],
+  queryFn: load,
+  staleTime: 15_000,
+  refetchOnWindowFocus: true,
+});
+
+export const useLeads = () =>
+  useQuery({
+    ...list("leads", () =>
+      everyRow((from, to) =>
+        supabase
+          .from("leads")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .order("id")
+          .range(from, to),
+      ),
+    ),
+    // New enquiries should turn up while the page is just sitting open.
+    refetchInterval: 60_000,
+  });
+export type Lead = Row<"leads">;
+
+export const useLeadEvents = (leadId: string) =>
+  useQuery(
+    list(`lead-events:${leadId}`, async () =>
+      unwrap(
+        await supabase
+          .from("lead_events")
+          .select("*")
+          .eq("lead_id", leadId)
+          .order("created_at", { ascending: false }),
+      ),
+    ),
+  );
+
+export const useLeadTasks = (leadId: string) =>
+  useQuery(
+    list(`lead-tasks:${leadId}`, async () =>
+      unwrap(
+        await supabase.from("lead_tasks").select("*").eq("lead_id", leadId).order("created_at"),
+      ),
+    ),
+  );
+
+export const useClients = () =>
+  useQuery(
+    list("clients", () =>
+      everyRow((from, to) =>
+        supabase
+          .from("clients")
+          .select("*, client_contacts(*), contracts(*)")
+          .order("company_name")
+          .order("id")
+          .range(from, to),
+      ),
+    ),
+  );
+export type Client = NonNullable<ReturnType<typeof useClients>["data"]>[number];
+
+export const useClientActivity = (clientId: string) =>
+  useQuery(
+    list(`activities:${clientId}`, async () =>
+      unwrap(
+        await supabase
+          .from("activities")
+          .select("*, profiles(full_name, email)")
+          .eq("client_id", clientId)
+          .order("occurred_at", { ascending: false }),
+      ),
+    ),
+  );
+
+export const useTasks = () =>
+  useQuery(
+    list("tasks", () =>
+      everyRow((from, to) =>
+        supabase
+          .from("tasks")
+          .select("*")
+          .order("due_date", { nullsFirst: false })
+          .order("id")
+          .range(from, to),
+      ),
+    ),
+  );
+export type Task = Row<"tasks">;
+
+export const useInvoices = () =>
+  useQuery(
+    list("invoices", () =>
+      everyRow((from, to) =>
+        supabase
+          .from("invoices")
+          .select("*, invoice_items(*), payments(*)")
+          .order("issue_date", { ascending: false })
+          .order("invoice_number", { ascending: false })
+          .range(from, to),
+      ),
+    ),
+  );
+export type Invoice = NonNullable<ReturnType<typeof useInvoices>["data"]>[number];
+
+export const useExpenses = () =>
+  useQuery(
+    list("expenses", () =>
+      everyRow((from, to) =>
+        supabase
+          .from("expenses")
+          .select("*")
+          .order("spent_on", { ascending: false })
+          .order("id")
+          .range(from, to),
+      ),
+    ),
+  );
+
+export const useServices = () =>
+  useQuery(
+    list("services", async () => unwrap(await supabase.from("services").select("*").order("name"))),
+  );
+
+/** People who have signed in at least once. */
+export const useSiteMediaList = () =>
+  useQuery({
+    queryKey: ["crm", "site_media"],
+    queryFn: async () =>
+      unwrap(await supabase.from("site_media").select("*").order("sort_order").order("created_at")),
+  });
+
+export type SiteMedia = Row<"site_media">;
+
+export const useTeam = () =>
+  useQuery(
+    list("team", async () =>
+      unwrap(
+        await supabase
+          .from("profiles")
+          .select("id, email, full_name, role")
+          .in("role", ["owner", "admin", "staff"])
+          .order("email"),
+      ),
+    ),
+  );
+
+/** Everyone who is allowed to sign in. Owners and admins only. */
+export const useTeamAccess = () =>
+  useQuery(
+    list("team-access", async () =>
+      unwrap(await supabase.from("admin_users").select("email, role").order("created_at")),
+    ),
+  );
+
+export const teamNames = (team: { id: string; full_name: string; email: string }[] = []) =>
+  Object.fromEntries(team.map((m) => [m.id, m.full_name || m.email]));
+
+/**
+ * Runs a change, then reloads whatever is on screen. If it fails, says so
+ * instead of pretending it worked.
+ */
+export function useSave() {
+  const queryClient = useQueryClient();
+  const toast = useToast();
+  return useMutation({
+    mutationFn: ({ run }: { run: () => Promise<unknown>; done?: string }) => run(),
+    onSuccess: (_result, { done }) => {
+      if (done) toast.success(done);
+    },
+    onError: (error) => toast.error("That wasn't saved", error.message),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["crm"] }),
+  });
+}
+
+// The table name is a type parameter, which supabase-js can't follow through
+// its builder, so these three check the row types themselves.
+type Untyped = { from: (table: string) => any }; // eslint-disable-line @typescript-eslint/no-explicit-any
+const db = supabase as unknown as Untyped;
+
+export async function insert<T extends TableName>(table: T, row: NewRow<T>): Promise<Row<T>> {
+  return unwrap(await db.from(table).insert(row).select().single()) as Row<T>;
+}
+
+export async function update<T extends TableName>(table: T, id: string, patch: Patch<T>) {
+  // single() turns "nothing matched" into an error rather than a silent no-op.
+  unwrap(await db.from(table).update(patch).eq("id", id).select().single());
+}
+
+export async function remove(table: TableName, id: string) {
+  unwrap(await db.from(table).delete().eq("id", id).select().single());
+}
+
+export const convertLead = async (leadId: string) =>
+  unwrap(await supabase.rpc("convert_lead", { p_lead_id: leadId }));
+
+export async function createInvoice(invoice: {
+  clientId: string;
+  issueDate: string;
+  dueDate: string;
+  taxPercent: number;
+  notes: string;
+  items: { description: string; quantity: number; unit_price_paise: number }[];
+}) {
+  return unwrap(
+    await supabase.rpc("create_invoice", {
+      p_client_id: invoice.clientId,
+      p_issue_date: invoice.issueDate,
+      p_due_date: invoice.dueDate,
+      p_tax_percent: invoice.taxPercent,
+      p_items: invoice.items,
+      p_notes: invoice.notes,
+    }),
+  );
+}
+
+export async function setTeamAccess(email: string, role: string) {
+  unwrap(
+    await supabase
+      .from("admin_users")
+      .upsert({ email: email.trim().toLowerCase(), role })
+      .select()
+      .single(),
+  );
+}
+
+export async function removeTeamAccess(email: string) {
+  unwrap(await supabase.from("admin_users").delete().eq("email", email).select().single());
+}

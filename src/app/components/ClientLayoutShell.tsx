@@ -22,8 +22,6 @@ import {
   MessageSquare,
 } from "lucide-react";
 import NotificationCenter from "./NotificationCenter";
-import EmailSenderModal from "./EmailSenderModal";
-import BuiltInMessengerModal from "./BuiltInMessengerModal";
 import { openLeadForm } from "./LeadForm";
 
 export type ClientTab =
@@ -61,9 +59,7 @@ export default function ClientLayoutShell({
   onOpenTermsOfService,
 }: ClientLayoutShellProps) {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-  const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-  const [isMessengerOpen, setIsMessengerOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Motion Labs style sidebar items matching reference screenshot
@@ -164,18 +160,6 @@ export default function ClientLayoutShell({
             </span>
             <span>0</span>
           </div>
-
-          {/* Messenger Button */}
-          <button
-            type="button"
-            onClick={() => setIsMessengerOpen(true)}
-            className="flex items-center gap-1.5 bg-white border border-neutral-200/80 px-3 py-1.5 rounded-full text-xs font-semibold text-neutral-800 hover:text-black transition-all shadow-2xs cursor-pointer relative"
-            title="Chat with Lumen & Co Team"
-          >
-            <MessageSquare className="w-3.5 h-3.5 text-[#ef4d23]" />
-            <span className="hidden sm:inline">Messenger</span>
-            <span className="w-2 h-2 rounded-full bg-[#ef4d23] animate-pulse" />
-          </button>
 
           {/* Notification Bell */}
           <button
@@ -388,23 +372,6 @@ export default function ClientLayoutShell({
           {children}
         </main>
       </div>
-
-      {/* Auxiliary Modals */}
-      <EmailSenderModal
-        isOpen={isEmailModalOpen}
-        onClose={() => setIsEmailModalOpen(false)}
-        defaultRecipient="hello@lumenandco.in"
-      />
-
-      <BuiltInMessengerModal
-        isOpen={isMessengerOpen}
-        onClose={() => setIsMessengerOpen(false)}
-        currentUserRole="client"
-        currentUserId="client-101"
-        currentUserName={`${clientName} (${clientCompany})`}
-        clientBrandId="client-101"
-        clientBrandName={clientCompany}
-      />
     </div>
   );
 }
