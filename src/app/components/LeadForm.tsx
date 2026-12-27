@@ -448,7 +448,7 @@ export default function LeadFormDialog() {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-neutral-900">Sahit Sai Pothala</h4>
-                    <p className="text-xs text-neutral-500">Founder &amp; Growth Lead • Lumen &amp; Co</p>
+                    <p className="text-xs text-neutral-500">Head of Growth • Lumen &amp; Co</p>
                   </div>
                 </div>
 

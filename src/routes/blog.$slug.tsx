@@ -29,7 +29,7 @@ export const Route = createFileRoute("/blog/$slug")({
       "author": {
         "@type": "Person",
         "name": post.author,
-        "@id": `${SITE_URL}/about/#founder`,
+        "@id": `${SITE_URL}/about/#sahit`,
         "url": `${SITE_URL}/about/`,
       },
       "publisher": {

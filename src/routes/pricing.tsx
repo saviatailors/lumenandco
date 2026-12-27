@@ -239,7 +239,7 @@ function PricingPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#ef4d23] shrink-0 mt-0.5" />
-                    <span>Direct founder access with Sahit Sai Pothala</span>
+                    <span>A dedicated account lead and weekly calls</span>
                   </li>
                 </ul>
               </div>

@@ -208,11 +208,11 @@ export const ORGANIZATION_SCHEMA = {
   "slogan": "Judge us on profit, not on decks.",
   "description":
     "Lumen & Co is a creative, Gen AI-powered digital marketing and AI automation agency founded in Visakhapatnam, India, that works fully online. It makes AI video ads, reels, social creatives, Meta and Google ads, SEO, GEO and marketing automation for brands in India, the United States, the United Kingdom and the UAE (Dubai).",
-  "founder": {
+  "employee": {
     "@type": "Person",
-    "@id": `${SITE_URL}/about/#founder`,
+    "@id": `${SITE_URL}/about/#sahit`,
     "name": "Sahit Sai Pothala",
-    "jobTitle": "Founder & Head of Growth",
+    "jobTitle": "Head of Growth",
     "worksFor": { "@id": `${SITE_URL}/#org` },
   },
   "email": "sahitsai6@gmail.com",

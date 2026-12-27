@@ -11,12 +11,11 @@ export const Route = createFileRoute("/about")({
     buildSeoMeta({
       title: "About Lumen & Co | Creative Marketing Agency India",
       description:
-        "Meet the team and founder behind Lumen & Co. An AI-first creative and growth marketing agency based in Visakhapatnam, India.",
+        "Meet the team behind Lumen & Co. An AI-first creative and growth marketing agency based in Visakhapatnam, India.",
       canonicalPath: "/about/",
       keywords: [
         "about Lumen and Co",
         "Sahit Sai Pothala",
-        "digital marketing agency founder India",
         "creative marketing agency Visakhapatnam",
         "growth marketing agency India",
       ],
@@ -35,9 +34,9 @@ export const Route = createFileRoute("/about")({
         {
           "@context": "https://schema.org",
           "@type": "Person",
-          "@id": `${SITE_URL}/about/#founder`,
+          "@id": `${SITE_URL}/about/#sahit`,
           "name": "Sahit Sai Pothala",
-          "jobTitle": "Founder & Head of Growth",
+          "jobTitle": "Head of Growth",
           "worksFor": { "@id": `${SITE_URL}/#org` },
           "address": {
             "@type": "PostalAddress",
@@ -82,14 +81,14 @@ function AboutPage() {
           </p>
         </section>
 
-        {/* Founder Story Block */}
+        {/* Team Story Block */}
         <section className="mb-16 bg-white rounded-3xl p-6 sm:p-10 border border-neutral-200 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
             <div className="md:col-span-1 text-center md:text-left">
               <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full mx-auto md:mx-0 overflow-hidden bg-neutral-100 border-4 border-orange-50 shadow-inner flex items-center justify-center">
                 <img
                   src="/lumen-and-co-logo.png"
-                  alt="Sahit Sai Pothala - Founder Lumen & Co"
+                  alt="Lumen & Co logo"
                   className="w-full h-full object-contain p-4"
                   width="160"
                   height="160"
@@ -97,7 +96,7 @@ function AboutPage() {
                 />
               </div>
               <h2 className="text-lg font-bold text-neutral-900 mt-4">Sahit Sai Pothala</h2>
-              <p className="text-xs text-[#ef4d23] font-semibold">Founder &amp; Head of Growth</p>
+              <p className="text-xs text-[#ef4d23] font-semibold">Head of Growth</p>
               <p className="text-xs text-neutral-500 mt-1">Visakhapatnam, Andhra Pradesh, IN</p>
             </div>
 
