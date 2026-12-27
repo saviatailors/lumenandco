@@ -61,9 +61,9 @@ function VideoEditingPage() {
       heroSubtitle="As a specialized video editing agency in India, Lumen & Co transforms raw creator footage, podcast cuts, and brand assets into high-retention Reels, TikToks, and Meta video ads that stop scroll fatigue and boost conversions."
       targetMarket="India"
       metrics={[
-        { value: "82%", label: "Average 3-Second Hook Retention", sub: "on paid video ad reels" },
+        { value: "3+", label: "Hook Variations", sub: "per video, ready to test" },
         { value: "48 Hrs", label: "Standard Turnaround Time", sub: "per short-form batch" },
-        { value: "2.1M+", label: "Highest Single Reel Views", sub: "for scaled partner brands" },
+        { value: "All", label: "Platform Formats", sub: "Reels, Shorts, TikTok and feed" },
         { value: "100%", label: "Motion Graphics & Subtitles", sub: "custom kinetic typography" },
       ]}
       problemTitle="90% of Viewers Drop Off in the First 3 Seconds"

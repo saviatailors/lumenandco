@@ -62,9 +62,9 @@ function AnalyticsCroPage() {
       heroSubtitle="As a specialized CRO agency in India, Lumen & Co audits your conversion funnels, resolves tracking loss with GA4 and server-side CAPI, and redesigns high-converting landing pages that convert cold visitors into committed pipeline."
       targetMarket="India"
       metrics={[
-        { value: "+48%", label: "Average Conversion Rate Lift", sub: "across redesigned landing pages" },
-        { value: "98%", label: "Server-Side Event Match Quality", sub: "on Meta Conversions API" },
-        { value: "-51%", label: "Cost Per Qualified Demo", sub: "for B2B SaaS partner brands" },
+        { value: "Week 1", label: "Tracking Audit", sub: "find what is not being counted" },
+        { value: "Server-side", label: "Meta CAPI & GA4", sub: "set up for accurate attribution" },
+        { value: "A/B", label: "Landing Page Tests", sub: "run every month" },
         { value: "0", label: "Guesswork in Funnel Audits", sub: "every recommendation backed by session recordings" },
       ]}
       problemTitle="Leaky Funnels Burn Paid Media Budgets"
@@ -157,7 +157,7 @@ function AnalyticsCroPage() {
       ]}
       relatedLinks={[
         { label: "Performance Ads Management", href: "/services/performance-ads/", badge: "Service" },
-        { label: "Client Results & Work", href: "/work/", badge: "Case Studies" },
+        { label: "Our Work & 90-Day Plans", href: "/work/", badge: "Our Work" },
         { label: "Book a Free CRO Audit", href: "/contact/", badge: "Contact" },
       ]}
     />

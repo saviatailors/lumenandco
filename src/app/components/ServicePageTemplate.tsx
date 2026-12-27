@@ -113,7 +113,7 @@ export default function ServicePageTemplate(props: ServicePageProps) {
               to="/work/"
               className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-medium text-neutral-800 hover:bg-neutral-50 transition-colors"
             >
-              See case studies
+              See our work
               <ArrowUpRight className="w-4 h-4 text-neutral-500" />
             </Link>
           </div>
@@ -316,21 +316,21 @@ export default function ServicePageTemplate(props: ServicePageProps) {
         <section className="mb-14 bg-white rounded-3xl p-6 sm:p-10 border border-neutral-200 shadow-sm">
           <div className="max-w-2xl mb-6">
             <div className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-2">
-              Proven Impact
+              How We Measure
             </div>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
-              Results Measured in Revenue, Not Vanity
+              Judged on Leads and Sales, Not Vanity Metrics
             </h2>
             <p className="mt-2 text-sm text-neutral-600">
-              "Judge us on profit, not on decks." We operate as an embedded growth partner tied to contribution margin.
+              Every week you get a simple report on leads, sales and cost per result, straight from your own ad and analytics accounts.
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-neutral-50 border border-neutral-200 text-neutral-600 text-xs sm:text-sm">
             <p className="text-neutral-600 leading-relaxed">
-              See real client results, ad creatives and reels in our{" "}
+              See our ad creatives, reels and 90-day plans on our{" "}
               <Link to="/work/" className="text-[#ef4d23] font-medium underline">
-                case studies
+                work page
               </Link>
               .
             </p>

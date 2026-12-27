@@ -61,10 +61,10 @@ function MedSpaMarketingPage() {
       heroSubtitle="As a specialized med spa marketing agency, Lumen & Co helps medical spas and aesthetic clinics across the US attract qualified patients, book high-ticket consultations, and fill treatment chairs with compliant Meta ads, local Google SEO, and high-retention video reels."
       targetMarket="US"
       metrics={[
-        { value: "3.8x", label: "Average Patient Lifetime Value Lift", sub: "via automated recall & memberships" },
-        { value: "<12%", label: "Consultation No-Show Rate", sub: "with automated 2-minute SMS workflows" },
-        { value: "$32", label: "Average Cost Per Consultation", sub: "for Botox and filler inquiries" },
-        { value: "100%", label: "Meta Healthcare Compliant", sub: "zero ad account restrictions" },
+        { value: "Automated", label: "Recall & Memberships", sub: "so patients come back" },
+        { value: "2 Mins", label: "SMS Lead Reply", sub: "before the patient books elsewhere" },
+        { value: "US Hours", label: "Strategy Calls", sub: "EST, CST and PST" },
+        { value: "Policy-safe", label: "Meta Ad Copy", sub: "written for healthcare rules" },
       ]}
       problemTitle="Why Most Med Spa Ad Agencies Fail"
       problemDescription="Traditional marketing agencies don't understand the aesthetic space. They run generic $50-off discount ads that attract bargain hunters who never return, or use aggressive before-and-after imagery that gets your Meta ad account permanently shut down for policy violations."
