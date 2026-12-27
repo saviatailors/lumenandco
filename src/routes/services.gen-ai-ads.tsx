@@ -155,7 +155,7 @@ function GenAiAdsPage() {
         },
       ]}
       relatedLinks={[
-        { label: "See Video Reels & Case Studies", href: "/work/", badge: "Portfolio" },
+        { label: "See Video Reels & Creatives", href: "/work/", badge: "Portfolio" },
         { label: "Social Media Creatives Agency", href: "/services/creatives/", badge: "Service" },
         { label: "AI Ads for US Med Spas", href: "/us/med-spa-marketing/", badge: "US Niche" },
       ]}

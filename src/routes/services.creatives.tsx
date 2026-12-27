@@ -155,7 +155,7 @@ function CreativesPage() {
         },
       ]}
       relatedLinks={[
-        { label: "View Our Work & Portfolio", href: "/work/", badge: "Case Studies" },
+        { label: "View Our Work & Portfolio", href: "/work/", badge: "Portfolio" },
         { label: "Meta & Google Ads Services", href: "/services/performance-ads/", badge: "Service" },
         { label: "Gen AI Ads Studio", href: "/services/gen-ai-ads/", badge: "AI Studio" },
       ]}

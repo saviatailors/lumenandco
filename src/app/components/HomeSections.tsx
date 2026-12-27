@@ -694,7 +694,7 @@ export function Footer() {
           </p>
           <ul className="mt-3 space-y-2" style={{ fontSize: 14 }}>
             <li><Link to="/" className="text-neutral-700 hover:text-black">Home</Link></li>
-            <li><Link to="/work/" className="text-neutral-700 hover:text-black">Case Studies</Link></li>
+            <li><Link to="/work/" className="text-neutral-700 hover:text-black">Our Work</Link></li>
             <li><Link to="/pricing/" className="text-neutral-700 hover:text-black">Pricing</Link></li>
             <li><Link to="/blog/" className="text-neutral-700 hover:text-black">Blog &amp; Playbooks</Link></li>
             <li><Link to="/about/" className="text-neutral-700 hover:text-black">About Us</Link></li>

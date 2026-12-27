@@ -10,7 +10,7 @@ export const Route = createFileRoute("/work")({
         "Video, Gen AI ads, creatives, SEO and automation from Lumen & Co, with the 90-day plans we run for D2C, SaaS, clinics and local businesses.",
       canonicalPath: "/work/",
       keywords: [
-        "digital marketing case studies",
+        "digital marketing agency portfolio",
         "performance marketing results",
         "Gen AI marketing agency portfolio",
         "video editing portfolio",

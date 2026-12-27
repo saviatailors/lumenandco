@@ -157,7 +157,7 @@ function AnalyticsCroPage() {
       ]}
       relatedLinks={[
         { label: "Performance Ads Management", href: "/services/performance-ads/", badge: "Service" },
-        { label: "Client Results & Work", href: "/work/", badge: "Case Studies" },
+        { label: "Our Work & 90-Day Plans", href: "/work/", badge: "Our Work" },
         { label: "Book a Free CRO Audit", href: "/contact/", badge: "Contact" },
       ]}
     />
