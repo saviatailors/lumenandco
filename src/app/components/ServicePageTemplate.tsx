@@ -337,6 +337,8 @@ export default function ServicePageTemplate(props: ServicePageProps) {
           </div>
         </section>
 
+        {props.children}
+
         {/* VISIBLE FAQS (Matches FAQPage Schema) */}
         <section className="mb-14">
           <div className="text-center max-w-2xl mx-auto mb-8">
