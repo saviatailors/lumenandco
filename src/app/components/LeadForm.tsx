@@ -122,7 +122,12 @@ export default function LeadFormDialog() {
         is_booking: false,
       });
     } catch (err) {
-      console.warn("Lead form capture error:", err);
+      console.error("Lead form capture error:", err);
+      setSending(false);
+      setError(
+        "Sorry, we couldn't send your enquiry. Please try again, or email us at hello@lumenandco.in.",
+      );
+      return;
     }
     setSending(false);
     setDone(true);

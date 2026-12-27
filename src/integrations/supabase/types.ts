@@ -130,6 +130,18 @@ export type Database = {
       }
       leads: {
         Row: {
+          assigned_to: string | null
+          converted_client_id: string | null
+          currency: string
+          estimated_value_paise: number
+          last_activity_at: string
+          lead_score: number
+          lost_reason: string
+          next_action_at: string | null
+          phone: string | null
+          source: string
+          updated_at: string
+          utm: Json
           budget: string | null
           company: string | null
           created_at: string
@@ -145,6 +157,18 @@ export type Database = {
           website: string | null
         }
         Insert: {
+          assigned_to?: string | null
+          converted_client_id?: string | null
+          currency?: string
+          estimated_value_paise?: number
+          last_activity_at?: string
+          lead_score?: number
+          lost_reason?: string
+          next_action_at?: string | null
+          phone?: string | null
+          source?: string
+          updated_at?: string
+          utm?: Json
           budget?: string | null
           company?: string | null
           created_at?: string
@@ -160,6 +184,18 @@ export type Database = {
           website?: string | null
         }
         Update: {
+          assigned_to?: string | null
+          converted_client_id?: string | null
+          currency?: string
+          estimated_value_paise?: number
+          last_activity_at?: string
+          lead_score?: number
+          lost_reason?: string
+          next_action_at?: string | null
+          phone?: string | null
+          source?: string
+          updated_at?: string
+          utm?: Json
           budget?: string | null
           company?: string | null
           created_at?: string
