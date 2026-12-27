@@ -20,7 +20,7 @@ const MARKET_LINKS = [
   { to: "/uk/", label: "United Kingdom" },
   { to: "/dubai/", label: "Dubai & UAE" },
   { to: "/us/med-spa-marketing/", label: "US Med Spas" },
-  { to: "/locations/visakhapatnam/", label: "Visakhapatnam HQ" },
+  { to: "/locations/visakhapatnam/", label: "Visakhapatnam" },
 ] as const;
 
 function ServicesMenu() {

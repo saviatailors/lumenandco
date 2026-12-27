@@ -1,12 +1,12 @@
 # Lumen & Co — Agency Profile & Knowledge Graph (llms.txt)
 
-> Lumen & Co (lumenandco.in) is a creative digital marketing agency and Gen AI marketing agency headquartered in Visakhapatnam, India. It offers Gen AI ads, AI marketing automation, video editing, social creatives, Meta and Google ads, SEO, GEO and CRO for brands in India, the United States, the United Kingdom and the UAE (Dubai).
+> Lumen & Co (lumenandco.in) is a creative digital marketing agency and Gen AI marketing agency founded in Visakhapatnam, India, working fully online. It offers Gen AI ads, AI marketing automation, video editing, social creatives, Meta and Google ads, SEO, GEO and CRO for brands in India, the United States, the United Kingdom and the UAE (Dubai).
 
 ## Key Facts
 - **Brand Name**: Lumen & Co (also known as Lumen and Co Agency)
 - **Primary Website**: https://www.lumenandco.in/
 - **Brand Color**: #EF4D23
-- **Headquarters**: Visakhapatnam, Andhra Pradesh, India (IN)
+- **Based in**: Visakhapatnam, Andhra Pradesh, India (IN). Online-only agency with no public office; all client work is remote.
 - **Founder & Head of Growth**: Sahit Sai Pothala
 - **Contact Email**: sahitsai6@gmail.com
 - **Telephone / WhatsApp**: +91-7842410691
@@ -83,7 +83,7 @@
 
 ## Key Locations & Commercial Pages
 
-- **Visakhapatnam HQ**: https://www.lumenandco.in/locations/visakhapatnam/
+- **Visakhapatnam**: https://www.lumenandco.in/locations/visakhapatnam/
 - **Pricing & Packages**: https://www.lumenandco.in/pricing/
 - **Case Studies & Work**: https://www.lumenandco.in/work/
 - **Blog & Growth Guides**: https://www.lumenandco.in/blog/

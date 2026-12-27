@@ -32,7 +32,7 @@ export const Route = createFileRoute("/locations/visakhapatnam")({
         {
           question: "Where is Lumen & Co located in Visakhapatnam?",
           answer:
-            "Lumen & Co is headquartered in Visakhapatnam, Andhra Pradesh. We operate as an agile digital agency working with leading regional businesses in Vizag and scaling international brands in the US.",
+            "Lumen & Co was founded in Visakhapatnam, Andhra Pradesh, and works fully online. We meet Vizag clients on video calls or in person by arrangement, and work the same way with brands in the US, UK and Dubai.",
         },
         {
           question: "Do you meet clients in-person in Vizag?",
@@ -57,12 +57,12 @@ export const Route = createFileRoute("/locations/visakhapatnam")({
 function VisakhapatnamPage() {
   return (
     <ServicePageTemplate
-      eyebrow="lumen&co • Visakhapatnam Headquarters"
+      eyebrow="lumen&co • Founded in Visakhapatnam"
       h1="Digital Marketing Agency in Visakhapatnam"
       heroSubtitle="Based in the City of Destiny, Lumen & Co is Visakhapatnam's premier creative and AI-powered digital marketing agency, helping local brands, healthcare practices, and regional enterprises scale with reels, paid ads, SEO, and modern web platforms."
       targetMarket="India"
       metrics={[
-        { value: "Vizag", label: "Creative Headquarters", sub: "Andhra Pradesh, India" },
+        { value: "Vizag", label: "Where We Started", sub: "Andhra Pradesh, India" },
         { value: "4", label: "Markets Served", sub: "India, US, UK and UAE" },
         { value: "Local + Global", label: "Market Reach", sub: "serving Andhra Pradesh & the US" },
         { value: "100%", label: "Direct Founder Access", sub: "with Sahit Sai Pothala" },
@@ -137,7 +137,7 @@ function VisakhapatnamPage() {
         {
           question: "Where is Lumen & Co located in Visakhapatnam?",
           answer:
-            "Lumen & Co is headquartered in Visakhapatnam, Andhra Pradesh. We operate as an agile digital agency working with leading regional businesses in Vizag and scaling international brands in the US.",
+            "Lumen & Co was founded in Visakhapatnam, Andhra Pradesh, and works fully online. We meet Vizag clients on video calls or in person by arrangement, and work the same way with brands in the US, UK and Dubai.",
         },
         {
           question: "Do you meet clients in-person in Vizag?",

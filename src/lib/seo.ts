@@ -190,13 +190,15 @@ export function buildSeoMeta(config: SeoConfig) {
 }
 
 /**
- * Master Organization & ProfessionalService schema for Lumen & Co.
+ * Master Organization schema for Lumen & Co.
  * Search engines and AI assistants use this as the entity record for the brand,
- * so keep it in step with the Google Business Profile and social profiles.
+ * so keep it in step with the social profiles. Lumen & Co is online-only (no
+ * public office or Google Business Profile), so this stays an Organization,
+ * not a LocalBusiness/ProfessionalService.
  */
 export const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "ProfessionalService"],
+  "@type": "Organization",
   "@id": `${SITE_URL}/#org`,
   "name": "Lumen & Co",
   "alternateName": ["Lumen and Co", "Lumen & Co Agency", "lumen&co"],
@@ -205,7 +207,7 @@ export const ORGANIZATION_SCHEMA = {
   "image": `${SITE_URL}/lumen-and-co-logo.png`,
   "slogan": "Judge us on profit, not on decks.",
   "description":
-    "Lumen & Co is a creative, Gen AI-powered digital marketing and AI automation agency headquartered in Visakhapatnam, India. It makes AI video ads, reels, social creatives, Meta and Google ads, SEO, GEO and marketing automation for brands in India, the United States, the United Kingdom and the UAE (Dubai).",
+    "Lumen & Co is a creative, Gen AI-powered digital marketing and AI automation agency founded in Visakhapatnam, India, that works fully online. It makes AI video ads, reels, social creatives, Meta and Google ads, SEO, GEO and marketing automation for brands in India, the United States, the United Kingdom and the UAE (Dubai).",
   "founder": {
     "@type": "Person",
     "@id": `${SITE_URL}/about/#founder`,

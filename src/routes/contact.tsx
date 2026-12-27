@@ -98,9 +98,9 @@ function ContactPage() {
                   <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-neutral-50 border border-neutral-150">
                     <MapPin className="w-4 h-4 text-[#ef4d23] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-neutral-900">Headquarters</div>
+                      <div className="font-semibold text-neutral-900">Based in</div>
                       <span className="text-neutral-600">
-                        Visakhapatnam, Andhra Pradesh, India (IN)
+                        Visakhapatnam, India. We work fully online, so no office visit is needed.
                       </span>
                     </div>
                   </div>

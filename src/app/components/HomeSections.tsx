@@ -555,7 +555,7 @@ function About() {
         </p>
         <p className="mt-3 text-neutral-600" style={{ fontSize: 15, lineHeight: 1.7 }}>
           Lumen &amp; Co was built on one belief: an agency should be judged by the profit
-          it creates, not the decks it delivers. From our studio in Visakhapatnam we work
+          it creates, not the decks it delivers. Founded in Visakhapatnam and working fully online, we work
           with brands across India, the US, the UK and Dubai. Profit is still the only
           number on the first slide.
         </p>
@@ -728,7 +728,7 @@ export function Footer() {
             <li><Link to="/us/med-spa-ads/" className="hover:text-black">Med Spa Meta Ads</Link></li>
             <li><Link to="/uk/" className="hover:text-black">United Kingdom</Link></li>
             <li><Link to="/dubai/" className="hover:text-black">Dubai &amp; UAE</Link></li>
-            <li><Link to="/locations/visakhapatnam/" className="hover:text-black">Visakhapatnam HQ</Link></li>
+            <li><Link to="/locations/visakhapatnam/" className="hover:text-black">Visakhapatnam</Link></li>
             <li className="pt-2 text-xs text-neutral-500">
               Founder: Sahit Sai Pothala<br />
               <a href="tel:+917842410691" className="hover:text-black">+91-7842410691</a><br />
