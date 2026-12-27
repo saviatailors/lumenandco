@@ -9,9 +9,9 @@ import LiveBackgroundVideo from "@/app/components/LiveBackgroundVideo";
 export const Route = createFileRoute("/pricing")({
   head: () =>
     buildSeoMeta({
-      title: "Digital Marketing Packages & Pricing | Lumen & Co",
+      title: "Pricing: Custom Quotes | Lumen & Co",
       description:
-        "Transparent monthly plans for India and US clients. Creatives, video, ads and SEO — custom packages available.",
+        "How Lumen & Co prices: no fixed packages. A custom quote after a free call, for creatives, video, ads, SEO and automation in India, US, UK and Dubai.",
       canonicalPath: "/pricing/",
       keywords: [
         "digital marketing packages India",
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/pricing")({
         {
           question: "How much does Lumen & Co charge?",
           answer:
-            "US plans start at $600/month. India packages are quoted following a free 30-minute growth audit based on your monthly creative volume and ad spend tiers. Custom enterprise retainers are also available.",
+            "We don't sell fixed packages. After a free 30-minute call we quote based on what you need: how much content, which ad channels and any automation. Ad spend is paid directly to Meta or Google.",
         },
         {
           question: "Are there any long-term contract lock-ins?",
@@ -74,10 +74,10 @@ function PricingPage() {
               letterSpacing: "-0.025em",
             }}
           >
-            Simple Plans. Real Results.
+            Custom Quotes, Built Around You
           </h1>
           <p className="mt-4 max-w-xl mx-auto text-neutral-600 text-sm sm:text-base leading-relaxed">
-            Transparent monthly plans for brands in India and businesses in the US. No hidden fees, no opaque markups, and no lock-in after 90 days.
+            We don't sell fixed packages. Tell us what you need on a free call and we'll quote for exactly that. No hidden fees, and no lock-in after 90 days.
           </p>
         </section>
 
@@ -97,11 +97,10 @@ function PricingPage() {
 
                 <div className="mt-6 mb-6 pb-6 border-b border-neutral-100">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-neutral-900">$600</span>
-                    <span className="text-xs text-neutral-500">/ month (or ₹45k INR)</span>
+                    <span className="text-3xl font-bold text-neutral-900">Custom quote</span>
                   </div>
                   <div className="text-[11px] text-[#ef4d23] font-medium mt-1">
-                    Billed monthly • Month-to-month after 90 days
+                    Quoted after a free call • Month-to-month after 90 days
                   </div>
                 </div>
 
@@ -159,8 +158,7 @@ function PricingPage() {
 
                 <div className="mt-6 mb-6 pb-6 border-b border-neutral-100">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-neutral-900">$1,200</span>
-                    <span className="text-xs text-neutral-500">/ month (or ₹85k INR)</span>
+                    <span className="text-3xl font-bold text-neutral-900">Custom quote</span>
                   </div>
                   <div className="text-[11px] text-[#ef4d23] font-medium mt-1">
                     Complete growth engine • Includes ad management
@@ -215,8 +213,7 @@ function PricingPage() {
 
                 <div className="mt-6 mb-6 pb-6 border-b border-neutral-100">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-neutral-900">Custom</span>
-                    <span className="text-xs text-neutral-500">From $1,800/mo (₹1.4L+)</span>
+                    <span className="text-3xl font-bold text-neutral-900">Custom quote</span>
                   </div>
                   <div className="text-[11px] text-[#ef4d23] font-medium mt-1">
                     Multi-channel ads • Local SEO • 2-Min SMS Automations
@@ -270,7 +267,7 @@ function PricingPage() {
             {[
               {
                 q: "How much does Lumen & Co charge?",
-                a: "US plans start at $600/month. India packages are quoted following a free 30-minute growth audit based on your monthly creative volume and ad spend tiers. Custom enterprise retainers are also available.",
+                a: "We don't sell fixed packages. After a free 30-minute call we quote based on what you need: how much content, which ad channels and any automation. Ad spend is paid directly to Meta or Google.",
               },
               {
                 q: "Are there any long-term contract lock-ins?",

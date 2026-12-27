@@ -131,7 +131,7 @@ function AnalyticsCroPage() {
         badge: "CRO & Analytics Sprints",
         headline: "Turn Wasted Ad Spend into Active Revenue",
         details:
-          "US plans start from $600/month. Custom Indian sprint packages available. We review your actual conversion numbers before quoting.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days.",
       }}
       faqs={[
         {

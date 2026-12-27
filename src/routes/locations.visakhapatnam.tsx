@@ -6,7 +6,7 @@ const VIZAG_FAQS = [
         {
           question: "How much does digital marketing cost in Vizag?",
           answer:
-            "Most Vizag agencies charge about ₹10,000 to ₹30,000 a month for social media management, and ₹20,000 to ₹1,00,000 a month for full-service marketing. Ad spend is paid separately to Meta or Google. Lumen & Co plans start at ₹45,000 a month.",
+            "Most Vizag agencies charge about ₹10,000 to ₹30,000 a month for social media management, and ₹20,000 to ₹1,00,000 a month for full-service marketing. Ad spend is paid separately to Meta or Google. Lumen & Co quotes each client after a free call, based on what they need.",
         },
         {
           question: "Where is Lumen & Co located in Visakhapatnam?",
@@ -177,9 +177,9 @@ function VisakhapatnamPage() {
       ]}
       pricingHint={{
         badge: "Vizag Plans",
-        headline: "Plans From ₹45,000 a Month",
+        headline: "A Custom Quote for Your Business",
         details:
-          "We are not the cheapest option in Vizag. Plans include content, ads management and follow-up, not just posts. If your budget is smaller, tell us on the call and we'll say honestly whether we're the right fit.",
+          "We don't sell fixed packages. Tell us what you need on a free call and we'll quote for that: content, ads, local SEO, follow-up, or just one of them.",
       }}
       faqs={VIZAG_FAQS}
       relatedLinks={[

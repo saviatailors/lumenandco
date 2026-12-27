@@ -131,7 +131,7 @@ function MedSpaAdsPage() {
         badge: "Med Spa Media Management",
         headline: "Predictable Patient Acquisition for Aesthetic Practices",
         details:
-          "Monthly retainers starting from $600/month. No setup fees, no long-term contracts after the first 90 days. Transparent weekly reporting.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days. Invoiced in USD.",
       }}
       faqs={[
         {

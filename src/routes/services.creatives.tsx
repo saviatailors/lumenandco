@@ -130,7 +130,7 @@ function CreativesPage() {
         badge: "Monthly Creative Retainers",
         headline: "A Full Creative Department for a Fraction of In-House Cost",
         details:
-          "US plans start at $600/month. Custom Indian packages structured around your monthly volume. Flexible month-to-month contracts after the first 90 days.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days.",
       }}
       faqs={[
         {

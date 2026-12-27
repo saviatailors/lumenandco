@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
         {
           question: "How much does Lumen & Co charge?",
           answer:
-            "US plans start at $600/month. India and custom packages are quoted after a free strategy call.",
+            "We don't sell fixed packages. After a free 30-minute call we quote based on what you need: how much content, which ad channels and any automation. Ad spend is paid directly to Meta or Google.",
         },
         {
           question: "Do you work with clients outside India?",

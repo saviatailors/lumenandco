@@ -130,7 +130,7 @@ function GenAiAdsPage() {
         badge: "Transparent Creative Retainers",
         headline: "High-Volume Production Without Studio Overhead",
         details:
-          "US plans start at $600/month. Indian D2C packages are customized around monthly creative volume and testing requirements. Month-to-month after 90 days.",
+          "Every plan is quoted after a free strategy call, based on what you need: content volume, channels and automation. Month-to-month after the first 90 days.",
       }}
       faqs={[
         {
