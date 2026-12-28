@@ -46,7 +46,7 @@ import {
   Section,
   Select,
 } from "../ui";
-import type { Member } from "../useTeamSession";
+import { isAdmin, type Member } from "../useTeamSession";
 import EmailDialog from "../EmailDialog";
 import LogForm from "./LogForm";
 
@@ -152,50 +152,57 @@ export default function ClientPanel({
         </ul>
       </Section>
 
-      <Section
-        title="Contracts"
-        action={
-          <Button onClick={() => setContract("new")}>
-            <Plus className="h-4 w-4" aria-hidden /> Add contract
-          </Button>
-        }
-      >
-        {client.contracts.length === 0 && (
-          <p className="text-sm text-neutral-600">No contract yet.</p>
-        )}
-        <ul className="space-y-2 text-sm">
-          {client.contracts.map((c) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                onClick={() => setContract(c)}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-neutral-200 p-3 text-left hover:bg-neutral-50"
-              >
-                <span>
-                  <span className="block font-medium">{c.package_name}</span>
-                  <span className="text-neutral-600">
-                    From {formatDay(c.start_date)}
-                    {c.renewal_date && `, renews ${formatDay(c.renewal_date)}`}
+      {isAdmin(member) && (
+        <Section
+          title="Contracts"
+          action={
+            <Button onClick={() => setContract("new")}>
+              <Plus className="h-4 w-4" aria-hidden /> Add contract
+            </Button>
+          }
+        >
+          {client.contracts.length === 0 && (
+            <p className="text-sm text-neutral-600">No contract yet.</p>
+          )}
+          <ul className="space-y-2 text-sm">
+            {client.contracts.map((c) => (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  onClick={() => setContract(c)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-neutral-200 p-3 text-left hover:bg-neutral-50"
+                >
+                  <span>
+                    <span className="block font-medium">{c.package_name}</span>
+                    <span className="text-neutral-600">
+                      From {formatDay(c.start_date)}
+                      {c.renewal_date && `, renews ${formatDay(c.renewal_date)}`}
+                    </span>
                   </span>
-                </span>
-                <span className="text-right">
-                  <span className="block tabular-nums">
-                    {formatMoney(c.monthly_value_paise)}
-                    {c.billing_cycle !== "one_off" && " / month"}
+                  <span className="text-right">
+                    <span className="block tabular-nums">
+                      {formatMoney(c.monthly_value_paise)}
+                      {c.billing_cycle !== "one_off" && " / month"}
+                    </span>
+                    <Pill tone={c.status === "active" ? "green" : "grey"}>
+                      {label(CONTRACT_STATUSES, c.status)}
+                    </Pill>
                   </span>
-                  <Pill tone={c.status === "active" ? "green" : "grey"}>
-                    {label(CONTRACT_STATUSES, c.status)}
-                  </Pill>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </Section>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section
         title="Open work"
-        action={<Button onClick={() => open(undefined, "work")}>All work</Button>}
+        action={
+          <div className="flex gap-2">
+            <Button onClick={() => open(client.id, "chat")}>Chat</Button>
+            <Button onClick={() => open(undefined, "work")}>All work</Button>
+          </div>
+        }
       >
         {!tasks?.length && <p className="text-sm text-neutral-600">Nothing open.</p>}
         <ul className="divide-y divide-neutral-200 text-sm">
@@ -217,31 +224,33 @@ export default function ClientPanel({
         </ul>
       </Section>
 
-      <Section
-        title="Invoices"
-        action={<Button onClick={() => open(undefined, "money")}>All invoices</Button>}
-      >
-        {!invoices?.length && <p className="text-sm text-neutral-600">No invoices yet.</p>}
-        <ul className="divide-y divide-neutral-200 text-sm">
-          {invoices?.map((i) => (
-            <li key={i.id}>
-              <button
-                type="button"
-                onClick={() => open(i.id, "money")}
-                className="flex w-full cursor-pointer justify-between gap-3 py-2 text-left hover:underline"
-              >
-                <span>
-                  {i.invoice_number} · {label(INVOICE_STATUSES, invoiceState(i))}
-                </span>
-                <span className="shrink-0 tabular-nums">
-                  {formatMoney(i.total_paise ?? 0)}
-                  {amountDue(i) > 0 && ` (${formatMoney(amountDue(i))} due)`}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {isAdmin(member) && (
+        <Section
+          title="Invoices"
+          action={<Button onClick={() => open(undefined, "money")}>All invoices</Button>}
+        >
+          {!invoices?.length && <p className="text-sm text-neutral-600">No invoices yet.</p>}
+          <ul className="divide-y divide-neutral-200 text-sm">
+            {invoices?.map((i) => (
+              <li key={i.id}>
+                <button
+                  type="button"
+                  onClick={() => open(i.id, "money")}
+                  className="flex w-full cursor-pointer justify-between gap-3 py-2 text-left hover:underline"
+                >
+                  <span>
+                    {i.invoice_number} · {label(INVOICE_STATUSES, invoiceState(i))}
+                  </span>
+                  <span className="shrink-0 tabular-nums">
+                    {formatMoney(i.total_paise ?? 0)}
+                    {amountDue(i) > 0 && ` (${formatMoney(amountDue(i))} due)`}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section title="Details">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -320,28 +329,30 @@ export default function ClientPanel({
         </ol>
       </Section>
 
-      <Section title="Delete">
-        {invoices?.length ? (
-          <p className="text-sm text-neutral-600">
-            Clients with invoices can't be deleted. Set the status to Left instead.
-          </p>
-        ) : (
-          <ConfirmButton
-            question="Delete this client, its contracts, work and history for good?"
-            onConfirm={() =>
-              save.mutate({
-                run: async () => {
-                  await remove("clients", client.id);
-                  open();
-                },
-                done: "Client deleted",
-              })
-            }
-          >
-            <Trash2 className="h-4 w-4" aria-hidden /> Delete client
-          </ConfirmButton>
-        )}
-      </Section>
+      {isAdmin(member) && (
+        <Section title="Delete">
+          {invoices?.length ? (
+            <p className="text-sm text-neutral-600">
+              Clients with invoices can't be deleted. Set the status to Left instead.
+            </p>
+          ) : (
+            <ConfirmButton
+              question="Delete this client, its contracts, work and history for good?"
+              onConfirm={() =>
+                save.mutate({
+                  run: async () => {
+                    await remove("clients", client.id);
+                    open();
+                  },
+                  done: "Client deleted",
+                })
+              }
+            >
+              <Trash2 className="h-4 w-4" aria-hidden /> Delete client
+            </ConfirmButton>
+          )}
+        </Section>
+      )}
 
       {emailTo && (
         <EmailDialog

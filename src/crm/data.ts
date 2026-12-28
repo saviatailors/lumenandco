@@ -120,6 +120,92 @@ export const useTasks = () =>
   );
 export type Task = Row<"tasks">;
 
+export const useVersions = (taskId: string) =>
+  useQuery(
+    list(`versions:${taskId}`, async () =>
+      unwrap(
+        await supabase
+          .from("task_versions")
+          .select("*")
+          .eq("task_id", taskId)
+          .order("version", { ascending: false }),
+      ),
+    ),
+  );
+export type Version = Row<"task_versions">;
+
+export const useComments = (taskId: string) =>
+  useQuery(
+    list(`comments:${taskId}`, async () =>
+      unwrap(
+        await supabase.from("task_comments").select("*").eq("task_id", taskId).order("created_at"),
+      ),
+    ),
+  );
+
+const WORK_BUCKET = "client-files";
+
+/** Adds a version from an uploaded file or a link. The database numbers it. */
+export async function addVersion(taskId: string, source: { file?: File; link?: string }) {
+  let file_path = "";
+  if (source.file) {
+    const name = source.file.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-60);
+    file_path = `work/${taskId}/${crypto.randomUUID()}-${name}`;
+    const { error } = await supabase.storage.from(WORK_BUCKET).upload(file_path, source.file);
+    if (error) throw new Error(`The file couldn't be uploaded: ${error.message}`);
+  }
+  await insert("task_versions", { task_id: taskId, file_path, link: source.link ?? "" });
+}
+
+/** Uploaded work is private, so it opens through a link that stops working. */
+export const useVersionUrl = (version: Version) =>
+  useQuery({
+    queryKey: ["crm", "file", version.id],
+    staleTime: 45 * 60_000,
+    refetchInterval: 45 * 60_000,
+    queryFn: async () => {
+      if (!version.file_path) return version.link;
+      const { data, error } = await supabase.storage
+        .from(WORK_BUCKET)
+        .createSignedUrl(version.file_path, 60 * 60);
+      if (error) throw new Error(error.message);
+      return data.signedUrl;
+    },
+  });
+
+// Chat -----------------------------------------------------------------------
+
+/** "team", or a client's id. */
+export type Channel = string;
+
+export const useChatChannels = () =>
+  useQuery({
+    ...list("chat-channels", async () => unwrap(await supabase.rpc("chat_channels"))),
+    refetchInterval: 20_000,
+  });
+
+export const useChatMessages = (channel: Channel) =>
+  useQuery({
+    ...list(`chat:${channel}`, async () => {
+      const query = supabase.from("chat_messages").select("*");
+      const rows = unwrap(
+        await (channel === "team" ? query.is("client_id", null) : query.eq("client_id", channel))
+          .order("created_at", { ascending: false })
+          .limit(200),
+      );
+      return rows.reverse();
+    }),
+    refetchInterval: 4_000,
+  });
+
+export const sendChat = (channel: Channel, body: string) =>
+  insert("chat_messages", { client_id: channel === "team" ? null : channel, body });
+
+export async function markChatRead(channel: Channel) {
+  const { error } = await supabase.rpc("mark_chat_read", { p_channel: channel });
+  if (error) throw new Error(error.message);
+}
+
 export const useInvoices = () =>
   useQuery(
     list("invoices", () =>
@@ -154,7 +240,6 @@ export const useServices = () =>
     list("services", async () => unwrap(await supabase.from("services").select("*").order("name"))),
   );
 
-/** People who have signed in at least once. */
 export const useSiteMediaList = () =>
   useQuery({
     queryKey: ["crm", "site_media"],
@@ -164,6 +249,7 @@ export const useSiteMediaList = () =>
 
 export type SiteMedia = Row<"site_media">;
 
+/** People who have signed in at least once. */
 export const useTeam = () =>
   useQuery(
     list("team", async () =>

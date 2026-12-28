@@ -177,3 +177,87 @@ export const sendLeadAutomationEmails = createServerFn({ method: "POST" })
 
     return { success: true, results };
   });
+
+const PORTAL_URL = "https://www.lumenandco.in/client/";
+
+const portalEmail = (escape: (text?: string) => string, lines: string[], button: string) => ({
+  text: `${lines.join("\n\n")}\n\n${button}: ${PORTAL_URL}`,
+  html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#171717;max-width:520px">
+${lines.map((line) => `<p style="margin:0 0 14px">${escape(line)}</p>`).join("\n")}
+<p style="margin:22px 0 0"><a href="${PORTAL_URL}" style="display:inline-block;background:#c8370f;color:#ffffff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700">${button}</a></p>
+</div>`,
+});
+
+/** Tells a contact they can use the client portal, and how to get in. */
+export const sendPortalInvite = createServerFn({ method: "POST" })
+  .middleware([requireTeam])
+  .validator((data: { contactId: string }) =>
+    z.object({ contactId: z.string().uuid() }).parse(data),
+  )
+  .handler(async ({ data, context }) => {
+    const { supabaseAdmin } = await import("./supabase-admin");
+    const { sendEmailMessage, escapeHtml } = await import("./email.server");
+    const { data: contact, error } = await supabaseAdmin()
+      .from("client_contacts")
+      .select("full_name, email, portal_access, clients(company_name)")
+      .eq("id", data.contactId)
+      .single();
+    if (error) throw new Error("That contact couldn't be found.");
+    if (!contact.portal_access || !contact.email) {
+      throw new Error("Give this contact portal access first.");
+    }
+    await sendEmailMessage({
+      to: contact.email,
+      subject: "Your Lumen & Co client portal",
+      ...portalEmail(
+        escapeHtml,
+        [
+          `Hi ${contact.full_name.split(" ")[0]},`,
+          `You can now see ${contact.clients.company_name}'s work with us in one place: approve or ask for changes, check invoices and message our team.`,
+          `Sign in with this email address (${contact.email}). We'll email you a code each time, so there's no password to remember.`,
+        ],
+        "Open the client portal",
+      ),
+      replyTo: context.email,
+      preferredProvider: "smtp",
+    });
+    return { ok: true };
+  });
+
+/** Tells the client's approvers that something is waiting for them. */
+export const sendReviewRequest = createServerFn({ method: "POST" })
+  .middleware([requireTeam])
+  .validator((data: { taskId: string }) => z.object({ taskId: z.string().uuid() }).parse(data))
+  .handler(async ({ data, context }) => {
+    const { supabaseAdmin } = await import("./supabase-admin");
+    const { sendEmailMessage, escapeHtml } = await import("./email.server");
+    const db = supabaseAdmin();
+    const { data: task, error } = await db
+      .from("tasks")
+      .select("title, client_id")
+      .eq("id", data.taskId)
+      .eq("status", "client_approval")
+      .single();
+    if (error) throw new Error("This work isn't waiting for the client.");
+    const { data: contacts, error: contactsError } = await db
+      .from("client_contacts")
+      .select("email")
+      .eq("client_id", task.client_id)
+      .eq("portal_access", true)
+      .eq("can_approve", true);
+    if (contactsError) throw new Error("The client's contacts couldn't be loaded.");
+    const to = contacts.flatMap((c) => c.email ?? []);
+    if (!to.length) throw new Error("Nobody at this client has portal access.");
+    await sendEmailMessage({
+      to,
+      subject: `Ready for your approval: ${task.title}`,
+      ...portalEmail(
+        escapeHtml,
+        ["Hi,", `"${task.title}" is ready. Please approve it or tell us what to change.`],
+        "Review it",
+      ),
+      replyTo: context.email,
+      preferredProvider: "smtp",
+    });
+    return { ok: true };
+  });
