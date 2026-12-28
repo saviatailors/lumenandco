@@ -40,7 +40,7 @@ function ContactPage() {
         {/* Hero */}
         <section className="pt-12 sm:pt-20 pb-12 text-center px-4">
           <div className="flex justify-center mb-4">
-            <Eyebrow>Direct Access</Eyebrow>
+            <Eyebrow>Get in Touch</Eyebrow>
           </div>
           <h1
             className="mt-4 max-w-3xl mx-auto text-balance tracking-tight"
@@ -68,10 +68,10 @@ function ContactPage() {
                   Direct Inquiries
                 </span>
                 <h2 className="text-xl font-bold text-neutral-900 mt-2 mb-4">
-                  Speak Directly with Leadership
+                  Talk to the Team
                 </h2>
                 <p className="text-xs text-neutral-600 leading-relaxed mb-6">
-                  No junior gatekeepers. Every inquiry is personally reviewed by founder Sahit Sai Pothala and our senior growth directors.
+                  Every enquiry is read by the people who would run your campaigns.
                 </p>
 
                 <div className="space-y-4 text-xs text-neutral-700">

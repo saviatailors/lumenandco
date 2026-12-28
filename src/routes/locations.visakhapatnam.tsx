@@ -113,7 +113,7 @@ function VisakhapatnamPage() {
         { value: "Telugu + EN", label: "Reels & Ads", sub: "made for Vizag audiences" },
         { value: "21 days", label: "To Launch", sub: "from first call to live ads" },
         { value: "Weekly", label: "Leads Report", sub: "calls, forms and WhatsApp" },
-        { value: "Direct", label: "Founder Access", sub: "with Sahit Sai Pothala" },
+        { value: "Online", label: "Calls & Meetings", sub: "in person by arrangement" },
       ]}
       problemTitle="Why Most Vizag Businesses Don't Get Leads Online"
       problemDescription="Vizag has hundreds of agencies and freelancers, and many sell a fixed number of posts a month. Posts alone rarely bring customers. What brings them is showing up on Google when people search, ads that reach the right neighbourhoods, and someone replying fast when a lead comes in."
@@ -173,7 +173,7 @@ function VisakhapatnamPage() {
         "Monthly reels and ad creatives in Telugu and English",
         "Meta and Google ads targeted to the neighbourhoods you serve",
         "WhatsApp and email auto-replies so every lead hears back in minutes",
-        "Weekly report and direct calls with founder Sahit Sai Pothala",
+        "Weekly report and a strategy call with your account lead",
       ]}
       pricingHint={{
         badge: "Vizag Plans",

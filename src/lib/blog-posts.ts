@@ -663,7 +663,7 @@ Digital marketing agencies in India generally bill under four primary structures
 
 At **Lumen & Co**, we believe clients should judge agencies on profit, not on decks. We don't sell fixed packages. Every client gets a custom quote after a free call, based on content volume, channels and automation needs, with month-to-month terms after the first 90 days.
 
-Ready to see how much pipeline you can generate? [Book a free strategy call](/contact/) with founder Sahit Sai Pothala or explore our [digital marketing packages](/pricing/).
+Ready to see how much pipeline you can generate? [Book a free strategy call](/contact/) or explore our [digital marketing packages](/pricing/).
 `,
   },
   {

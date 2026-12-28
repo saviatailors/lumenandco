@@ -537,7 +537,7 @@ function Testimonials() {
 }
 
 const TEAM = [
-  { n: "Sahit Sai Pothala", r: "Founder & head of growth" },
+  { n: "Sahit Sai Pothala", r: "Head of growth" },
   { n: "Creative & Gen AI studio", r: "Ads, reels and design" },
   { n: "Performance team", r: "Meta & Google ads" },
   { n: "SEO & automation", r: "Search, GEO and AI workflows" },
@@ -731,7 +731,7 @@ export function Footer() {
             <li><Link to="/dubai/" className="hover:text-black">Dubai &amp; UAE</Link></li>
             <li><Link to="/locations/visakhapatnam/" className="hover:text-black">Visakhapatnam</Link></li>
             <li className="pt-2 text-xs text-neutral-500">
-              Founder: Sahit Sai Pothala<br />
+              Talk to us<br />
               <a href="tel:+917842410691" className="hover:text-black">+91-7842410691</a><br />
               <a href="mailto:sahitsai6@gmail.com" className="hover:text-black">sahitsai6@gmail.com</a>
             </li>
