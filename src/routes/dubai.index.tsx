@@ -33,14 +33,17 @@ const FAQS = [
 export const Route = createFileRoute("/dubai/")({
   head: () =>
     buildSeoMeta({
-      title: "Gen AI Marketing Agency in Dubai & UAE | Lumen & Co",
+      title: "AI Marketing Agency in Dubai & UAE | Lumen & Co",
       description:
-        "Creative digital marketing and Gen AI ads for Dubai and UAE brands. AI video ads, reels, Meta and Google ads, SEO and automation. Free call.",
+        "AI marketing agency for Dubai and UAE brands: AI digital marketing, Gen AI video ads, reels, Meta and Google ads, SEO and automation. Free call.",
       canonicalPath: "/dubai/",
       locale: "en_AE",
       marketAlternates: true,
       areaServed: ["AE"],
       keywords: [
+        "AI marketing agency Dubai",
+        "AI digital marketing agency in Dubai",
+        "AI agency marketing company Dubai",
         "Gen AI marketing agency Dubai",
         "AI marketing agency Dubai",
         "creative digital marketing agency Dubai",
@@ -67,7 +70,7 @@ function DubaiPage() {
   return (
     <ServicePageTemplate
       eyebrow="lumen&co • Dubai & UAE"
-      h1="Gen AI & Creative Marketing Agency for Dubai and the UAE"
+      h1="AI Marketing Agency in Dubai for Gen AI & Creative Marketing"
       heroSubtitle="Lumen & Co helps Dubai and UAE brands win attention in one of the world's most competitive ad markets. We make Gen AI video ads, reels and social creatives, run Meta, Google, TikTok and Snapchat campaigns, and automate lead follow-up so no enquiry goes cold."
       targetMarket="Global"
       metrics={[

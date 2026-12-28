@@ -211,11 +211,11 @@ Lumen & Co is a Gen AI marketing agency founded in Visakhapatnam that works full
   },
   {
     slug: "ai-marketing-automation-workflows-for-small-business",
-    title: "AI Marketing Automation: 7 Workflows That Stop Small Businesses Losing Leads",
-    seoTitle: "AI Marketing Automation: 7 Workflows for SMBs",
+    title: "AI Marketing Automation for Small Business: 7 Workflows That Stop Lost Leads",
+    seoTitle: "AI Marketing Automation for Small Business",
     metaDescription:
-      "7 AI marketing automation workflows small businesses can set up in weeks: instant lead replies, WhatsApp follow-up, lead scoring, booking and auto-reports.",
-    primaryKeyword: "AI marketing automation",
+      "AI marketing automation for small business: 7 workflows you can set up in weeks, from instant lead replies and WhatsApp follow-up to booking and reports.",
+    primaryKeyword: "AI marketing automation for small business",
     author: "Sahit Sai Pothala",
     publishDate: "2026-12-21T11:00:00+05:30",
     displayDate: "December 21, 2026",
@@ -394,11 +394,11 @@ Lumen & Co is a Gen AI marketing agency based in India that works with Dubai and
   },
   {
     slug: "what-is-a-gen-ai-marketing-agency",
-    title: "What Is a Gen AI Marketing Agency? How to Choose One in India",
-    seoTitle: "What Is a Gen AI Marketing Agency? India Guide",
+    title: "What Is a Gen AI Agency? How to Choose a Generative AI Marketing Agency",
+    seoTitle: "What Is a Gen AI Agency? Generative AI Guide",
     metaDescription:
-      "What a Gen AI marketing agency does, how it differs from a normal agency, what it costs in India, and 8 questions to ask before you hire one.",
-    primaryKeyword: "Gen AI marketing agency",
+      "What a Gen AI agency (generative AI agency) does, how it differs from a normal agency, what it costs in India, and 8 questions to ask before hiring.",
+    primaryKeyword: "Gen AI agency",
     author: "Sahit Sai Pothala",
     publishDate: "2026-12-21T09:00:00+05:30",
     displayDate: "December 21, 2026",
@@ -417,6 +417,17 @@ Lumen & Co is a Gen AI marketing agency based in India that works with Dubai and
 **Short answer:** a Gen AI marketing agency is a marketing team that builds generative AI into how it makes and tests ads, videos and content. AI does the fast, repetitive parts. People do strategy, taste and quality control.
 
 The difference shows up in speed and volume. A traditional agency might deliver 8 to 12 ad creatives a month. A Gen AI agency can produce several times that from the same brief, test them on real ad spend, and move the budget to the versions that bring the cheapest leads.
+
+---
+
+## Gen AI agency, generative AI agency, AI marketing agency: same thing?
+
+Mostly, yes. People search for a **Gen AI agency**, a **generative AI agency** or an **AI marketing agency** and usually mean the same kind of team: one that uses generative AI models to make and test marketing. Two kinds of company use these names, so check which one you are talking to:
+
+- **Generative AI marketing agencies** use AI to produce ads, videos, images and content for your brand, and run the campaigns. This is what Lumen & Co does.
+- **Generative AI development agencies** build AI software, such as chatbots, custom models or internal tools. They write code, not campaigns.
+
+If you want more leads and sales, you want the first kind. If you want an AI product built, you want the second. Lumen & Co also builds [AI marketing automation](/services/ai-automation/) (lead follow-up, WhatsApp flows, reporting), which sits between the two.
 
 ---
 
@@ -668,10 +679,10 @@ Ready to see how much pipeline you can generate? [Book a free strategy call](/co
   },
   {
     slug: "med-spa-marketing-15-ideas-that-book-more-consultations",
-    title: "Med Spa Marketing: 15 Ideas That Book More Consultations",
-    seoTitle: "15 Med Spa Marketing Ideas That Book Consults",
+    title: "Med Spa Marketing: 15 Ideas and 30 Med Spa Quotes That Book Consults",
+    seoTitle: "Med Spa Marketing Ideas + 30 Med Spa Quotes",
     metaDescription:
-      "15 proven med spa marketing ideas to generate high-ticket consultations for Botox, dermal fillers, body contouring, and laser treatments.",
+      "15 med spa marketing ideas plus 30 med spa quotes and captions for Instagram, ads and reviews, to book more Botox, filler and laser consults.",
     primaryKeyword: "med spa marketing ideas",
     author: "Sahit Sai Pothala",
     publishDate: "2026-10-22T09:00:00Z",
@@ -737,6 +748,50 @@ A 60-second interactive quiz asking: *"What is your primary skin goal?"* (e.g., 
 
 ### 15. Partner with a Dedicated Med Spa Growth Agency
 Managing clinical patient care leaves zero time for media buying, creative scripting, and SEO audits. Partnering with a specialized offshore agency gives you US-grade execution at a fraction of domestic agency payroll.
+
+---
+
+### 30 Med Spa Quotes and Captions You Can Use Today
+
+Searching for a **med spa quote** for Instagram, a reel or a front-desk sign? Copy these, swap in your treatment and city, and keep claims honest (no guaranteed results).
+
+**Short med spa quotes for Instagram**
+1. "Glow is the best accessory."
+2. "Self-care isn't selfish. It's scheduled."
+3. "Your skin, just better rested."
+4. "Confidence looks good on you."
+5. "Invest in the skin you'll live in forever."
+6. "Fresh face, same you."
+7. "Small tweaks, big confidence."
+8. "Healthy skin is always in."
+9. "Treat yourself. Your skin will thank you."
+10. "Less filter, more glow."
+
+**Med spa captions for Botox, fillers and lasers**
+11. "Lunch break? Make it a tox break."
+12. "Subtle is the new statement."
+13. "Smooth lines, zero downtime plans."
+14. "Laser season starts before summer does."
+15. "Your consult is free. Your questions are welcome."
+16. "We don't change your face. We refresh it."
+17. "Hydration you can see, from the inside out."
+18. "Book the glow before the big day."
+19. "Real skin, real texture, real results take time."
+20. "Ask our injector anything. Seriously, anything."
+
+**Med spa quotes for ads, reviews and booking reminders**
+21. "Your glow-up is one booking away."
+22. "Loved your visit? A 30-second review helps us more than you know."
+23. "It's been 3 months. Your skin misses us."
+24. "Spots open this week. Your future self says book it."
+25. "Gift the glow: treatment cards available."
+26. "Consult first. Treat only when you're sure."
+27. "Licensed injectors. Honest advice. No pressure."
+28. "Feel like you, on your best day."
+29. "Membership members never wait for the glow."
+30. "Good skin days are planned."
+
+**Tip:** pair quotes with real clinic footage (your team, your room, your products). Quote graphics alone get likes; quotes on a short video of your injector get consults.
 
 ---
 

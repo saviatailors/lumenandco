@@ -19,7 +19,7 @@
 
 ## Core Service Offerings
 
-### Gen AI Marketing Agency (pillar)
+### Gen AI Agency / Generative AI Marketing Agency (pillar)
 - **URL**: https://www.lumenandco.in/services/ai-marketing/
 - **Description**: Generative AI ad production, AI-assisted content, generative engine optimization (GEO) and automation, with human creative directors on every account. Measured on leads and revenue.
 

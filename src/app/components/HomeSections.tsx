@@ -558,7 +558,10 @@ function About() {
           Lumen &amp; Co was built on one belief: an agency should be judged by the profit
           it creates, not the decks it delivers. Founded in Visakhapatnam and working fully online, we work
           with brands across India, the US, the UK and Dubai. Profit is still the only
-          number on the first slide.
+          number on the first slide. Looking locally? See our{" "}
+          <Link to="/locations/visakhapatnam/" className="underline hover:text-black">digital marketing agency in Vizag</Link>{" "}
+          page, or our{" "}
+          <Link to="/services/ai-marketing/" className="underline hover:text-black">Gen AI agency</Link> services.
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {TEAM.map((t, i) => (

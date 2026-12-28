@@ -4,6 +4,11 @@ import { buildSeoMeta } from "@/lib/seo";
 
 const FAQS = [
   {
+    question: "What does a generative AI agency do?",
+    answer:
+      "A generative AI agency uses AI models to create and test marketing: ad images, AI video ads, reels, copy and landing page variations. Lumen & Co is a generative AI marketing agency, so we use those tools to win leads and sales for clients, not to build AI software. Human creative directors brief, check and approve everything that goes live.",
+  },
+  {
     question: "What is a Gen AI marketing agency?",
     answer:
       "A Gen AI marketing agency uses generative AI to research, write, design and edit marketing faster, while human strategists and creative directors decide what to make and check the quality. Lumen & Co uses Gen AI to produce and test many ad variations in days, then scales the ones that lower your cost per lead.",
@@ -33,11 +38,13 @@ const FAQS = [
 export const Route = createFileRoute("/services/ai-marketing")({
   head: () =>
     buildSeoMeta({
-      title: "Gen AI Marketing Agency in India | Lumen & Co",
+      title: "Gen AI Agency in India: Generative AI Marketing | Lumen & Co",
       description:
-        "Gen AI marketing agency for brands in India, US, UK and Dubai. AI ads, AI content, GEO and automation, guided by human creative directors.",
+        "Gen AI agency (generative AI agency) for brands in India, US, UK and Dubai. AI ads, AI video, GEO and automation, led by human creative directors.",
       canonicalPath: "/services/ai-marketing/",
       keywords: [
+        "Gen AI agency",
+        "generative AI agency",
         "Gen AI marketing agency",
         "Gen AI marketing agency India",
         "AI marketing agency India",
@@ -65,9 +72,9 @@ export const Route = createFileRoute("/services/ai-marketing")({
 function AiMarketingPage() {
   return (
     <ServicePageTemplate
-      eyebrow="lumen&co • Gen AI Marketing Agency"
-      h1="The Gen AI Marketing Agency for Brands That Want Results"
-      heroSubtitle="Lumen & Co is a creative, Gen AI-powered marketing agency from India. We use generative AI to make more ads, content and tests in less time, and human creative directors to keep it on-brand, for clients across India, the US, the UK and Dubai."
+      eyebrow="lumen&co • Generative AI Agency"
+      h1="Gen AI Agency for Brands That Want Results"
+      heroSubtitle="Lumen & Co is a Gen AI agency (a generative AI marketing agency) from India. We use generative AI to make more ads, content and tests in less time, and human creative directors to keep it on-brand, for clients across India, the US, the UK and Dubai."
       targetMarket="Global"
       metrics={[
         { value: "Days", label: "Not Weeks", sub: "from brief to live AI ads" },
