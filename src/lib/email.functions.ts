@@ -179,12 +179,18 @@ export const sendLeadAutomationEmails = createServerFn({ method: "POST" })
   });
 
 const PORTAL_URL = "https://www.lumenandco.in/client/";
+const CRM_URL = "https://www.lumenandco.in/sahit/";
 
-const portalEmail = (escape: (text?: string) => string, lines: string[], button: string) => ({
-  text: `${lines.join("\n\n")}\n\n${button}: ${PORTAL_URL}`,
+const linkEmail = (
+  escape: (text?: string) => string,
+  lines: string[],
+  button: string,
+  url = PORTAL_URL,
+) => ({
+  text: `${lines.join("\n\n")}\n\n${button}: ${url}`,
   html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#171717;max-width:520px">
 ${lines.map((line) => `<p style="margin:0 0 14px">${escape(line)}</p>`).join("\n")}
-<p style="margin:22px 0 0"><a href="${PORTAL_URL}" style="display:inline-block;background:#c8370f;color:#ffffff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700">${button}</a></p>
+<p style="margin:22px 0 0"><a href="${url}" style="display:inline-block;background:#c8370f;color:#ffffff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700">${button}</a></p>
 </div>`,
 });
 
@@ -209,7 +215,7 @@ export const sendPortalInvite = createServerFn({ method: "POST" })
     await sendEmailMessage({
       to: contact.email,
       subject: "Your Lumen & Co client portal",
-      ...portalEmail(
+      ...linkEmail(
         escapeHtml,
         [
           `Hi ${contact.full_name.split(" ")[0]},`,
@@ -251,10 +257,44 @@ export const sendReviewRequest = createServerFn({ method: "POST" })
     await sendEmailMessage({
       to,
       subject: `Ready for your approval: ${task.title}`,
-      ...portalEmail(
+      ...linkEmail(
         escapeHtml,
         ["Hi,", `"${task.title}" is ready. Please approve it or tell us what to change.`],
         "Review it",
+      ),
+      replyTo: context.email,
+      preferredProvider: "smtp",
+    });
+    return { ok: true };
+  });
+
+/** Tells someone just added to the team how to sign in. */
+export const sendTeamInvite = createServerFn({ method: "POST" })
+  .middleware([requireTeam])
+  .validator((data: { email: string }) =>
+    z.object({ email: z.string().trim().toLowerCase().email() }).parse(data),
+  )
+  .handler(async ({ data, context }) => {
+    const { supabaseAdmin } = await import("./supabase-admin");
+    const { sendEmailMessage, escapeHtml } = await import("./email.server");
+    const { data: person, error } = await supabaseAdmin()
+      .from("admin_users")
+      .select("email")
+      .eq("email", data.email)
+      .maybeSingle();
+    if (error || !person) throw new Error("Add them to the team first.");
+    await sendEmailMessage({
+      to: data.email,
+      subject: "You've been added to the Lumen & Co team",
+      ...linkEmail(
+        escapeHtml,
+        [
+          "Hi,",
+          "You can now use the Lumen & Co CRM for your work, client deliverables and team chat.",
+          `Sign in with this email address (${data.email}). We'll email you a code each time, so there's no password to remember.`,
+        ],
+        "Open the CRM",
+        CRM_URL,
       ),
       replyTo: context.email,
       preferredProvider: "smtp",

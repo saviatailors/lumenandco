@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Mail, MessageCircle, Phone, Plus, Trash2 } from "lucide-react";
+import { Mail, MessageCircle, Pencil, Phone, Plus } from "lucide-react";
 import {
   insert,
+  makeMainContact,
   remove,
+  removeWithFiles,
   update,
   useClientActivity,
   useInvoices,
@@ -48,9 +50,14 @@ import {
 } from "../ui";
 import { isAdmin, type Member } from "../useTeamSession";
 import EmailDialog from "../EmailDialog";
+import InvoiceForm, { type InvoiceStart } from "./InvoiceForm";
 import LogForm from "./LogForm";
 
 type Contract = Client["contracts"][number];
+type Contact = Client["client_contacts"][number];
+
+/** How many months one bill covers. */
+const MONTHS: Record<string, number> = { quarterly: 3, annual: 12 };
 
 export default function ClientPanel({
   client,
@@ -68,7 +75,8 @@ export default function ClientPanel({
   );
   const invoices = useInvoices().data?.filter((i) => i.client_id === client.id);
   const [emailTo, setEmailTo] = useState<{ email: string; name: string } | null>(null);
-  const [addingContact, setAddingContact] = useState(false);
+  const [contact, setContact] = useState<Contact | "new" | null>(null);
+  const [invoicing, setInvoicing] = useState<InvoiceStart | null>(null);
   const [contract, setContract] = useState<Contract | "new" | null>(null);
 
   const patch = (changes: Patch<"clients">) =>
@@ -85,7 +93,7 @@ export default function ClientPanel({
       <Section
         title="Contacts"
         action={
-          <Button onClick={() => setAddingContact(true)}>
+          <Button onClick={() => setContact("new")}>
             <Plus className="h-4 w-4" aria-hidden /> Add contact
           </Button>
         }
@@ -97,7 +105,7 @@ export default function ClientPanel({
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="font-medium">
-                    {c.full_name}{" "}
+                    {c.full_name} {c.is_primary && <Pill>Main contact</Pill>}{" "}
                     {c.job_title && (
                       <span className="font-normal text-neutral-600">{c.job_title}</span>
                     )}
@@ -136,15 +144,13 @@ export default function ClientPanel({
                       <Phone className="h-4 w-4" aria-hidden />
                     </a>
                   )}
-                  {!c.is_primary && (
-                    <Button
-                      look="quiet"
-                      aria-label={`Remove ${c.full_name}`}
-                      onClick={() => save.mutate({ run: () => remove("client_contacts", c.id) })}
-                    >
-                      <Trash2 className="h-4 w-4" aria-hidden />
-                    </Button>
-                  )}
+                  <Button
+                    look="quiet"
+                    aria-label={`Edit ${c.full_name}`}
+                    onClick={() => setContact(c)}
+                  >
+                    <Pencil className="h-4 w-4" aria-hidden />
+                  </Button>
                 </div>
               </li>
             );
@@ -189,6 +195,20 @@ export default function ClientPanel({
                     </Pill>
                   </span>
                 </button>
+                <Button
+                  look="quiet"
+                  className="mt-1"
+                  onClick={() =>
+                    setInvoicing({
+                      clientId: client.id,
+                      contractId: c.id,
+                      description: c.package_name,
+                      pricePaise: c.monthly_value_paise * (MONTHS[c.billing_cycle] ?? 1),
+                    })
+                  }
+                >
+                  Invoice this contract
+                </Button>
               </li>
             ))}
           </ul>
@@ -227,7 +247,14 @@ export default function ClientPanel({
       {isAdmin(member) && (
         <Section
           title="Invoices"
-          action={<Button onClick={() => open(undefined, "money")}>All invoices</Button>}
+          action={
+            <div className="flex gap-2">
+              <Button onClick={() => setInvoicing({ clientId: client.id })}>
+                <Plus className="h-4 w-4" aria-hidden /> New invoice
+              </Button>
+              <Button onClick={() => open(undefined, "money")}>All invoices</Button>
+            </div>
+          }
         >
           {!invoices?.length && <p className="text-sm text-neutral-600">No invoices yet.</p>}
           <ul className="divide-y divide-neutral-200 text-sm">
@@ -341,14 +368,14 @@ export default function ClientPanel({
               onConfirm={() =>
                 save.mutate({
                   run: async () => {
-                    await remove("clients", client.id);
+                    await removeWithFiles("clients", client.id);
                     open();
                   },
                   done: "Client deleted",
                 })
               }
             >
-              <Trash2 className="h-4 w-4" aria-hidden /> Delete client
+              Delete client
             </ConfirmButton>
           )}
         </Section>
@@ -362,8 +389,20 @@ export default function ClientPanel({
           onSent={(subject, body) => log("email", `${subject}\n${body}`)}
         />
       )}
-      {addingContact && (
-        <ContactForm clientId={client.id} onClose={() => setAddingContact(false)} />
+      {contact && (
+        <ContactForm
+          clientId={client.id}
+          contact={contact === "new" ? null : contact}
+          onClose={() => setContact(null)}
+        />
+      )}
+      {invoicing && (
+        <InvoiceForm
+          start={invoicing}
+          clientNames={{ [client.id]: client.company_name }}
+          open={open}
+          onClose={() => setInvoicing(null)}
+        />
       )}
       {contract && (
         <ContractForm
@@ -376,25 +415,41 @@ export default function ClientPanel({
   );
 }
 
-function ContactForm({ clientId, onClose }: { clientId: string; onClose: () => void }) {
+function ContactForm({
+  clientId,
+  contact,
+  onClose,
+}: {
+  clientId: string;
+  contact: Contact | null;
+  onClose: () => void;
+}) {
   const save = useSave();
-  const [form, setForm] = useState({ full_name: "", job_title: "", email: "", phone: "" });
+  const [form, setForm] = useState({
+    full_name: contact?.full_name ?? "",
+    job_title: contact?.job_title ?? "",
+    email: contact?.email ?? "",
+    phone: contact?.phone ?? "",
+  });
+  const run = (change: () => Promise<unknown>) =>
+    save.mutate({
+      run: async () => {
+        await change();
+        onClose();
+      },
+    });
   return (
     <FormDialog
-      title="Add contact"
-      submit="Add contact"
+      title={contact ? "Edit contact" : "Add contact"}
+      submit={contact ? "Save" : "Add contact"}
       busy={save.isPending}
       onClose={onClose}
       onSubmit={() =>
-        save.mutate({
-          run: async () => {
-            await insert("client_contacts", {
-              ...form,
-              email: form.email.trim() || null,
-              client_id: clientId,
-            });
-            onClose();
-          },
+        run(() => {
+          const row = { ...form, email: form.email.trim() || null };
+          return contact
+            ? update("client_contacts", contact.id, row)
+            : insert("client_contacts", { ...row, client_id: clientId });
         })
       }
     >
@@ -419,6 +474,22 @@ function ContactForm({ clientId, onClose }: { clientId: string; onClose: () => v
           )}
         </Field>
       ))}
+      {contact && !contact.is_primary && (
+        <div className="flex flex-wrap gap-2">
+          <Button
+            disabled={save.isPending}
+            onClick={() => run(() => makeMainContact(clientId, contact.id))}
+          >
+            Make main contact
+          </Button>
+          <ConfirmButton
+            question="Remove this contact?"
+            onConfirm={() => run(() => remove("client_contacts", contact.id))}
+          >
+            Remove
+          </ConfirmButton>
+        </div>
+      )}
     </FormDialog>
   );
 }
@@ -550,6 +621,21 @@ function ContractForm({
           )}
         </Field>
       </div>
+      {contract && (
+        <ConfirmButton
+          question="Delete this contract for good?"
+          onConfirm={() =>
+            save.mutate({
+              run: async () => {
+                await remove("contracts", contract.id);
+                onClose();
+              },
+            })
+          }
+        >
+          Delete contract
+        </ConfirmButton>
+      )}
       {error && (
         <p role="alert" className="text-sm text-red-700">
           {error}

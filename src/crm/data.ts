@@ -206,6 +206,19 @@ export async function markChatRead(channel: Channel) {
   if (error) throw new Error(error.message);
 }
 
+/** Who invoices are from. Clients can read it too, to print theirs. */
+export const useBusiness = () =>
+  useQuery(
+    list("business", async () =>
+      unwrap(await supabase.from("business_details").select("*").single()),
+    ),
+  );
+export type Business = Row<"business_details">;
+
+export async function updateBusiness(patch: Patch<"business_details">) {
+  unwrap(await supabase.from("business_details").update(patch).eq("id", true).select().single());
+}
+
 export const useInvoices = () =>
   useQuery(
     list("invoices", () =>
@@ -234,6 +247,8 @@ export const useExpenses = () =>
       ),
     ),
   );
+
+export type Expense = Row<"expenses">;
 
 export const useServices = () =>
   useQuery(
@@ -312,14 +327,75 @@ export async function remove(table: TableName, id: string) {
 export const convertLead = async (leadId: string) =>
   unwrap(await supabase.rpc("convert_lead", { p_lead_id: leadId }));
 
-export async function createInvoice(invoice: {
-  clientId: string;
+export const addClient = async (form: {
+  company: string;
+  contact: string;
+  email: string;
+  phone: string;
+}) =>
+  unwrap(
+    await supabase.rpc("add_client", {
+      p_company: form.company,
+      p_contact: form.contact,
+      p_email: form.email,
+      p_phone: form.phone,
+    }),
+  );
+
+/** Only one contact can be the main one, so the old one steps down first. */
+export async function makeMainContact(clientId: string, contactId: string) {
+  const { error } = await supabase
+    .from("client_contacts")
+    .update({ is_primary: false })
+    .eq("client_id", clientId)
+    .eq("is_primary", true);
+  if (error) throw new Error(error.message);
+  await update("client_contacts", contactId, { is_primary: true });
+}
+
+/**
+ * Deletes work or a whole client, then the files that were uploaded for it.
+ * The files are found first, because the rows that name them go too.
+ */
+export async function removeWithFiles(table: "tasks" | "clients", id: string) {
+  const taskIds =
+    table === "tasks"
+      ? [id]
+      : unwrap(await supabase.from("tasks").select("id").eq("client_id", id)).map((t) => t.id);
+  const versions = taskIds.length
+    ? unwrap(await supabase.from("task_versions").select("file_path").in("task_id", taskIds))
+    : [];
+  await remove(table, id);
+  const files = versions.map((v) => v.file_path).filter(Boolean);
+  if (!files.length) return;
+  const { error } = await supabase.storage.from(WORK_BUCKET).remove(files);
+  // Nothing points at the files any more; leftovers are only clutter.
+  if (error) console.warn("Some files couldn't be deleted:", error.message);
+}
+
+export type InvoiceDraft = {
   issueDate: string;
   dueDate: string;
   taxPercent: number;
   notes: string;
   items: { description: string; quantity: number; unit_price_paise: number }[];
-}) {
+};
+
+export async function updateInvoice(id: string, invoice: InvoiceDraft) {
+  const { error } = await supabase.rpc("update_invoice", {
+    p_invoice_id: id,
+    p_issue_date: invoice.issueDate,
+    p_due_date: invoice.dueDate,
+    p_tax_percent: invoice.taxPercent,
+    p_items: invoice.items,
+    p_notes: invoice.notes,
+  });
+  if (error) throw new Error(error.message);
+}
+
+export async function createInvoice(
+  invoice: InvoiceDraft & { clientId: string; contractId?: string },
+) {
   return unwrap(
     await supabase.rpc("create_invoice", {
       p_client_id: invoice.clientId,
@@ -328,6 +404,7 @@ export async function createInvoice(invoice: {
       p_tax_percent: invoice.taxPercent,
       p_items: invoice.items,
       p_notes: invoice.notes,
+      p_contract_id: invoice.contractId,
     }),
   );
 }
