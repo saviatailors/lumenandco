@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  useChatChannels,
   useClients,
   useInvoices,
   useLeads,
@@ -8,7 +9,7 @@ import {
   type Invoice,
   type Lead,
 } from "../data";
-import { formatDay, formatMoney, timeAgo, dayOf, today } from "../format";
+import { dayOf, daysFromToday, formatDay, formatMoney, timeAgo, today } from "../format";
 import { FINISHED_TASKS } from "../labels";
 import type { Open } from "../search";
 import { Card, Empty, Loaded, PageHeader } from "../ui";
@@ -28,6 +29,18 @@ export default function TodayView({ open }: { open: Open }) {
   const clients = useClients();
   const tasks = useTasks();
   const invoices = useInvoices();
+  const clientName = (id: string) => clients.data?.find((c) => c.id === id)?.company_name ?? "";
+  const unread = useChatChannels().data?.filter((c) => c.unread > 0) ?? [];
+  const changes = tasks.data?.filter((t) => t.status === "changes_requested") ?? [];
+  const renewals = (clients.data ?? [])
+    .flatMap((c) => c.contracts)
+    .filter(
+      (c) =>
+        ["active", "pending_renewal"].includes(c.status) &&
+        c.renewal_date &&
+        c.renewal_date <= daysFromToday(30),
+    )
+    .sort((a, b) => a.renewal_date!.localeCompare(b.renewal_date!));
 
   return (
     <>
@@ -106,7 +119,7 @@ export default function TodayView({ open }: { open: Open }) {
                   .map((t) => ({
                     id: t.id,
                     main: t.title,
-                    sub: clients.data?.find((c) => c.id === t.client_id)?.company_name ?? "",
+                    sub: clientName(t.client_id),
                     end: timeAgo(t.updated_at),
                     onClick: () => open(t.id, "work"),
                   }))}
@@ -128,7 +141,7 @@ export default function TodayView({ open }: { open: Open }) {
                   .map((t) => ({
                     id: t.id,
                     main: t.title,
-                    sub: clients.data?.find((c) => c.id === t.client_id)?.company_name ?? "",
+                    sub: clientName(t.client_id),
                     end: dueText(t.due_date!),
                     late: t.due_date! < today(),
                     onClick: () => open(t.id, "work"),
@@ -147,7 +160,7 @@ export default function TodayView({ open }: { open: Open }) {
                   .filter((i) => invoiceState(i) === "overdue")
                   .map((i) => ({
                     id: i.id,
-                    main: clients.data?.find((c) => c.id === i.client_id)?.company_name ?? "",
+                    main: clientName(i.client_id),
                     sub: `${i.invoice_number} · due ${formatDay(i.due_date)}`,
                     end: formatMoney(amountDue(i)),
                     late: true,
@@ -157,6 +170,52 @@ export default function TodayView({ open }: { open: Open }) {
             )}
           </Loaded>
         </Group>
+
+        {changes.length > 0 && (
+          <Group title="Changes asked for">
+            <Rows
+              empty=""
+              rows={changes.map((t) => ({
+                id: t.id,
+                main: t.title,
+                sub: [clientName(t.client_id), t.client_feedback].filter(Boolean).join(" · "),
+                end: timeAgo(t.updated_at),
+                onClick: () => open(t.id, "work"),
+              }))}
+            />
+          </Group>
+        )}
+
+        {unread.length > 0 && (
+          <Group title="Unread messages">
+            <Rows
+              empty=""
+              rows={unread.map((c) => ({
+                id: c.channel,
+                main: c.channel === "team" ? "Team" : clientName(c.channel),
+                sub: `${c.unread} unread`,
+                end: timeAgo(c.last_at),
+                onClick: () => open(c.channel, "chat"),
+              }))}
+            />
+          </Group>
+        )}
+
+        {renewals.length > 0 && (
+          <Group title="Contracts to renew">
+            <Rows
+              empty=""
+              rows={renewals.map((c) => ({
+                id: c.id,
+                main: clientName(c.client_id),
+                sub: c.package_name,
+                end: dueText(c.renewal_date!),
+                late: c.renewal_date! < today(),
+                onClick: () => open(c.client_id, "clients"),
+              }))}
+            />
+          </Group>
+        )}
       </div>
     </>
   );

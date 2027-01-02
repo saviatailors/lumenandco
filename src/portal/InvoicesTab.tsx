@@ -1,4 +1,5 @@
 import { Printer } from "lucide-react";
+import { useBusiness } from "@/crm/data";
 import { formatDay, formatMoney } from "@/crm/format";
 import { amountDue, invoiceState } from "@/crm/money";
 import { printInvoice } from "@/crm/printInvoice";
@@ -15,6 +16,7 @@ const STATUS: Record<string, [string, Tone]> = {
 
 export default function InvoicesTab({ company }: { company: Company }) {
   const invoices = usePortalInvoices(company.id);
+  const business = useBusiness().data;
   return (
     <Loaded query={invoices}>
       {(all) => (
@@ -41,7 +43,10 @@ export default function InvoicesTab({ company }: { company: Company }) {
                           <p className="text-neutral-600">{formatMoney(due)} left</p>
                         )}
                       </div>
-                      <Button onClick={() => printInvoice(i, company)}>
+                      <Button
+                        disabled={!business}
+                        onClick={() => business && printInvoice(i, company, business)}
+                      >
                         <Printer className="h-4 w-4" aria-hidden /> Print or PDF
                       </Button>
                     </li>
@@ -50,6 +55,12 @@ export default function InvoicesTab({ company }: { company: Company }) {
               </ul>
             )}
           </Card>
+          {business?.payment_details && all.some((i) => amountDue(i) > 0) && (
+            <Card className="mt-4 p-4 text-sm">
+              <h2 className="font-semibold">How to pay</h2>
+              <p className="mt-1 whitespace-pre-wrap">{business.payment_details}</p>
+            </Card>
+          )}
         </>
       )}
     </Loaded>

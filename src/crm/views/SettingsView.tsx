@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { sendTeamInvite } from "@/lib/email.functions";
 import { useToast } from "@/app/components/ui/Toast";
 import {
   insert,
   removeTeamAccess,
   setTeamAccess,
   update,
+  updateBusiness,
+  useBusiness,
   useSave,
   useServices,
   useTeam,
@@ -41,6 +45,7 @@ export default function SettingsView({ member }: { member: Member }) {
         <MyName member={member} />
         {isAdmin(member) && (
           <>
+            <BusinessDetails />
             <TeamAccess member={member} />
             <Services />
           </>
@@ -90,10 +95,83 @@ function MyName({ member }: { member: Member }) {
   );
 }
 
+function BusinessDetails() {
+  const business = useBusiness();
+  const save = useSave();
+  const toast = useToast();
+  return (
+    <Section title="Your business">
+      <p className="mb-3 text-sm text-neutral-600">Printed on every invoice.</p>
+      <Loaded query={business}>
+        {(b) => (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {(
+              [
+                ["name", "Business name"],
+                ["gstin", "GSTIN"],
+                ["email", "Billing email"],
+                ["phone", "Phone"],
+              ] as const
+            ).map(([key, text]) => (
+              <Field key={key} label={text}>
+                {(id) => (
+                  <AutoSaveInput
+                    id={id}
+                    value={b[key]}
+                    onSave={(value) => save.mutate({ run: () => updateBusiness({ [key]: value }) })}
+                  />
+                )}
+              </Field>
+            ))}
+            <Field label="Address">
+              {(id) => (
+                <AutoSaveInput
+                  id={id}
+                  multiline
+                  value={b.address}
+                  onSave={(address) => save.mutate({ run: () => updateBusiness({ address }) })}
+                />
+              )}
+            </Field>
+            <Field label="How clients pay you" hint="Bank account or UPI. Clients see this.">
+              {(id) => (
+                <AutoSaveInput
+                  id={id}
+                  multiline
+                  value={b.payment_details}
+                  onSave={(payment_details) =>
+                    save.mutate({ run: () => updateBusiness({ payment_details }) })
+                  }
+                />
+              )}
+            </Field>
+            <Field label="Usual GST (%)" hint="New invoices start with this.">
+              {(id) => (
+                <AutoSaveInput
+                  id={id}
+                  inputMode="decimal"
+                  value={String(b.gst_percent)}
+                  onSave={(text) => {
+                    const gst_percent = Number(text);
+                    if (!(gst_percent >= 0 && gst_percent <= 100)) {
+                      toast.error("Enter a percentage from 0 to 100.");
+                    } else save.mutate({ run: () => updateBusiness({ gst_percent }) });
+                  }}
+                />
+              )}
+            </Field>
+          </div>
+        )}
+      </Loaded>
+    </Section>
+  );
+}
+
 function TeamAccess({ member }: { member: Member }) {
   const access = useTeamAccess();
   const team = useTeam();
   const save = useSave();
+  const invite = useServerFn(sendTeamInvite);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("staff");
 
@@ -151,8 +229,11 @@ function TeamAccess({ member }: { member: Member }) {
             run: async () => {
               await setTeamAccess(email, role);
               setEmail("");
+              await invite({ data: { email } }).catch((err: Error) => {
+                throw new Error(`They can sign in, but the email failed: ${err.message}`);
+              });
             },
-            done: "They can now sign in with their email",
+            done: `${email} can now sign in, and we emailed them how`,
           });
         }}
       >
@@ -203,9 +284,14 @@ function Services() {
           <ul className="mb-4 space-y-2 text-sm">
             {all.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3">
-                <span className={`min-w-52 flex-1 ${s.is_active ? "" : "text-neutral-500"}`}>
-                  {s.name}
-                </span>
+                <AutoSaveInput
+                  aria-label={`Name of ${s.name}`}
+                  className={`min-w-52 flex-1 ${s.is_active ? "" : "text-neutral-500"}`}
+                  value={s.name}
+                  onSave={(name) => {
+                    if (name) save.mutate({ run: () => update("services", s.id, { name }) });
+                  }}
+                />
                 <AutoSaveInput
                   aria-label={`Price of ${s.name} in rupees`}
                   placeholder="₹ price"

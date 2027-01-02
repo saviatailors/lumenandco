@@ -4,7 +4,7 @@ import { sendReviewRequest } from "@/lib/email.functions";
 import {
   addVersion,
   insert,
-  remove,
+  removeWithFiles,
   update,
   useComments,
   useSave,
@@ -114,7 +114,7 @@ export default function TaskPanel({
           onConfirm={() =>
             save.mutate({
               run: async () => {
-                await remove("tasks", task.id);
+                await removeWithFiles("tasks", task.id);
                 open();
               },
             })

@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Printer } from "lucide-react";
-import { insert, remove, update, useClients, useSave, type Invoice } from "../data";
+import { Mail, Printer } from "lucide-react";
+import { insert, remove, update, useBusiness, useClients, useSave, type Invoice } from "../data";
 import { dayToTimestamp, formatDay, formatMoney, moneyInput, parseMoney, today } from "../format";
 import { INVOICE_STATUSES, label, PAYMENT_METHODS } from "../labels";
 import { amountDue, invoiceState } from "../money";
+import EmailDialog from "../EmailDialog";
 import { printInvoice } from "../printInvoice";
 import type { Open } from "../search";
 import {
@@ -17,6 +18,8 @@ import {
   Select,
 } from "../ui";
 import type { Member } from "../useTeamSession";
+import { primaryContact } from "./ClientsView";
+import InvoiceForm from "./InvoiceForm";
 
 export default function InvoicePanel({
   invoice,
@@ -30,7 +33,12 @@ export default function InvoicePanel({
   const save = useSave();
   const client = useClients().data?.find((c) => c.id === invoice.client_id);
   const [paying, setPaying] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [emailing, setEmailing] = useState(false);
+  const business = useBusiness().data;
   const due = amountDue(invoice);
+  const contact = client && primaryContact(client);
+  const draft = invoice.status === "draft";
 
   return (
     <Panel
@@ -39,9 +47,14 @@ export default function InvoicePanel({
       onClose={() => open()}
     >
       <div className="my-4 flex flex-wrap gap-2">
-        {invoice.status === "draft" && (
+        {contact?.email && invoice.status !== "void" && (
+          <Button look={draft ? "primary" : "plain"} onClick={() => setEmailing(true)}>
+            <Mail className="h-4 w-4" aria-hidden /> Email to client
+          </Button>
+        )}
+        {draft && <Button onClick={() => setEditing(true)}>Edit</Button>}
+        {draft && (
           <Button
-            look="primary"
             onClick={() =>
               save.mutate({ run: () => update("invoices", invoice.id, { status: "sent" }) })
             }
@@ -54,7 +67,10 @@ export default function InvoicePanel({
             Record payment
           </Button>
         )}
-        <Button disabled={!client} onClick={() => client && printInvoice(invoice, client)}>
+        <Button
+          disabled={!client || !business}
+          onClick={() => client && business && printInvoice(invoice, client, business)}
+        >
           <Printer className="h-4 w-4" aria-hidden /> Print or save as PDF
         </Button>
       </div>
@@ -155,6 +171,50 @@ export default function InvoicePanel({
         </Section>
       )}
 
+      {editing && client && (
+        <InvoiceForm
+          invoice={invoice}
+          clientNames={{ [client.id]: client.company_name }}
+          open={open}
+          onClose={() => setEditing(false)}
+        />
+      )}
+      {emailing && client && contact?.email && (
+        <EmailDialog
+          to={contact.email}
+          greeting={contact.full_name.split(" ")[0]}
+          draft={{
+            subject: `Invoice ${invoice.invoice_number} from ${business?.name ?? "Lumen & Co"}`,
+            body: [
+              `Your invoice ${invoice.invoice_number} for ${formatMoney(invoice.total_paise ?? 0)} is ready. ${
+                draft || due === invoice.total_paise
+                  ? `It's due on ${formatDay(invoice.due_date)}.`
+                  : due > 0
+                    ? `${formatMoney(due)} is still to pay, due on ${formatDay(invoice.due_date)}.`
+                    : "It's fully paid. Thank you."
+              }`,
+              contact.portal_access &&
+                "You can see and print it in your client portal: https://www.lumenandco.in/client/",
+              (draft || due > 0) &&
+                business?.payment_details &&
+                `How to pay:\n${business.payment_details}`,
+              "Thank you.",
+            ]
+              .filter(Boolean)
+              .join("\n\n"),
+          }}
+          onClose={() => setEmailing(false)}
+          onSent={async (subject, body) => {
+            if (draft) await update("invoices", invoice.id, { status: "sent" });
+            await insert("activities", {
+              client_id: client.id,
+              channel: "email",
+              summary: `${subject}\n${body}`,
+              actor_id: member.id,
+            });
+          }}
+        />
+      )}
       {paying && (
         <PaymentForm
           invoiceId={invoice.id}

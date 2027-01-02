@@ -8,18 +8,20 @@ import { Field, FormDialog, inputClass } from "./ui";
 export default function EmailDialog({
   to,
   greeting,
+  draft,
   onSent,
   onClose,
 }: {
   to: string;
   greeting: string;
+  draft?: { subject: string; body: string };
   onSent: (subject: string, body: string) => Promise<unknown>;
   onClose: () => void;
 }) {
   const send = useServerFn(sendTeamEmail);
   const save = useSave();
-  const [subject, setSubject] = useState("");
-  const [body, setBody] = useState(`Hi ${greeting},\n\n`);
+  const [subject, setSubject] = useState(draft?.subject ?? "");
+  const [body, setBody] = useState(`Hi ${greeting},\n\n${draft?.body ?? ""}`);
 
   return (
     <FormDialog
@@ -56,7 +58,7 @@ export default function EmailDialog({
           <textarea
             id={id}
             className={inputClass}
-            rows={9}
+            rows={draft ? 14 : 9}
             required
             value={body}
             onChange={(e) => setBody(e.target.value)}

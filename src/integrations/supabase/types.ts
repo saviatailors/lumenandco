@@ -41,21 +41,18 @@ export type Database = {
           {
             foreignKeyName: "activities_actor_id_fkey";
             columns: ["actor_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "activities_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "activities_lead_id_fkey";
             columns: ["lead_id"];
-            isOneToOne: false;
             referencedRelation: "leads";
             referencedColumns: ["id"];
           },
@@ -79,6 +76,39 @@ export type Database = {
           email?: string;
           login_code_sent_at?: string;
           role?: string;
+        };
+        Relationships: [];
+      };
+      business_details: {
+        Row: {
+          address: string;
+          email: string;
+          gst_percent: number;
+          gstin: string;
+          id: boolean;
+          name: string;
+          payment_details: string;
+          phone: string;
+        };
+        Insert: {
+          address?: string;
+          email?: string;
+          gst_percent?: number;
+          gstin?: string;
+          id?: boolean;
+          name?: string;
+          payment_details?: string;
+          phone?: string;
+        };
+        Update: {
+          address?: string;
+          email?: string;
+          gst_percent?: number;
+          gstin?: string;
+          id?: boolean;
+          name?: string;
+          payment_details?: string;
+          phone?: string;
         };
         Relationships: [];
       };
@@ -114,14 +144,12 @@ export type Database = {
           {
             foreignKeyName: "chat_messages_author_id_fkey";
             columns: ["author_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "chat_messages_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
@@ -147,7 +175,6 @@ export type Database = {
           {
             foreignKeyName: "chat_reads_profile_id_fkey";
             columns: ["profile_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -203,14 +230,12 @@ export type Database = {
           {
             foreignKeyName: "client_contacts_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "client_contacts_profile_id_fkey";
             columns: ["profile_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -272,7 +297,6 @@ export type Database = {
           {
             foreignKeyName: "clients_account_manager_id_fkey";
             columns: ["account_manager_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -316,7 +340,6 @@ export type Database = {
           {
             foreignKeyName: "consent_records_profile_id_fkey";
             columns: ["profile_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -345,14 +368,12 @@ export type Database = {
           {
             foreignKeyName: "contract_services_contract_id_fkey";
             columns: ["contract_id"];
-            isOneToOne: false;
             referencedRelation: "contracts";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "contract_services_service_id_fkey";
             columns: ["service_id"];
-            isOneToOne: false;
             referencedRelation: "services";
             referencedColumns: ["id"];
           },
@@ -417,7 +438,6 @@ export type Database = {
           {
             foreignKeyName: "contracts_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
@@ -464,14 +484,12 @@ export type Database = {
           {
             foreignKeyName: "expenses_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "expenses_recorded_by_fkey";
             columns: ["recorded_by"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -512,21 +530,18 @@ export type Database = {
           {
             foreignKeyName: "invoice_items_invoice_id_fkey";
             columns: ["invoice_id"];
-            isOneToOne: false;
             referencedRelation: "invoice_balances";
             referencedColumns: ["invoice_id"];
           },
           {
             foreignKeyName: "invoice_items_invoice_id_fkey";
             columns: ["invoice_id"];
-            isOneToOne: false;
             referencedRelation: "invoices";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "invoice_items_service_id_fkey";
             columns: ["service_id"];
-            isOneToOne: false;
             referencedRelation: "services";
             referencedColumns: ["id"];
           },
@@ -588,14 +603,12 @@ export type Database = {
           {
             foreignKeyName: "invoices_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "invoices_contract_id_fkey";
             columns: ["contract_id"];
-            isOneToOne: false;
             referencedRelation: "contracts";
             referencedColumns: ["id"];
           },
@@ -636,7 +649,6 @@ export type Database = {
           {
             foreignKeyName: "lead_documents_lead_id_fkey";
             columns: ["lead_id"];
-            isOneToOne: false;
             referencedRelation: "leads";
             referencedColumns: ["id"];
           },
@@ -671,7 +683,6 @@ export type Database = {
           {
             foreignKeyName: "lead_events_lead_id_fkey";
             columns: ["lead_id"];
-            isOneToOne: false;
             referencedRelation: "leads";
             referencedColumns: ["id"];
           },
@@ -712,7 +723,6 @@ export type Database = {
           {
             foreignKeyName: "lead_tasks_lead_id_fkey";
             columns: ["lead_id"];
-            isOneToOne: false;
             referencedRelation: "leads";
             referencedColumns: ["id"];
           },
@@ -804,14 +814,12 @@ export type Database = {
           {
             foreignKeyName: "leads_assigned_to_fkey";
             columns: ["assigned_to"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "leads_converted_client_id_fkey";
             columns: ["converted_client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
@@ -852,21 +860,18 @@ export type Database = {
           {
             foreignKeyName: "payments_invoice_id_fkey";
             columns: ["invoice_id"];
-            isOneToOne: false;
             referencedRelation: "invoice_balances";
             referencedColumns: ["invoice_id"];
           },
           {
             foreignKeyName: "payments_invoice_id_fkey";
             columns: ["invoice_id"];
-            isOneToOne: false;
             referencedRelation: "invoices";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "payments_recorded_by_fkey";
             columns: ["recorded_by"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -955,21 +960,18 @@ export type Database = {
           {
             foreignKeyName: "projects_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "projects_contract_id_fkey";
             columns: ["contract_id"];
-            isOneToOne: false;
             referencedRelation: "contracts";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "projects_lead_id_fkey";
             columns: ["lead_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
@@ -1085,14 +1087,12 @@ export type Database = {
           {
             foreignKeyName: "task_comments_author_id_fkey";
             columns: ["author_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "task_comments_task_id_fkey";
             columns: ["task_id"];
-            isOneToOne: false;
             referencedRelation: "tasks";
             referencedColumns: ["id"];
           },
@@ -1136,14 +1136,12 @@ export type Database = {
           {
             foreignKeyName: "task_versions_created_by_fkey";
             columns: ["created_by"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "task_versions_task_id_fkey";
             columns: ["task_id"];
-            isOneToOne: false;
             referencedRelation: "tasks";
             referencedColumns: ["id"];
           },
@@ -1211,28 +1209,24 @@ export type Database = {
           {
             foreignKeyName: "tasks_approved_by_fkey";
             columns: ["approved_by"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "tasks_assignee_id_fkey";
             columns: ["assignee_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "tasks_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "tasks_project_id_fkey";
             columns: ["project_id"];
-            isOneToOne: false;
             referencedRelation: "projects";
             referencedColumns: ["id"];
           },
@@ -1276,21 +1270,18 @@ export type Database = {
           {
             foreignKeyName: "time_entries_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "time_entries_profile_id_fkey";
             columns: ["profile_id"];
-            isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
             foreignKeyName: "time_entries_task_id_fkey";
             columns: ["task_id"];
-            isOneToOne: false;
             referencedRelation: "tasks";
             referencedColumns: ["id"];
           },
@@ -1313,7 +1304,6 @@ export type Database = {
           {
             foreignKeyName: "invoices_client_id_fkey";
             columns: ["client_id"];
-            isOneToOne: false;
             referencedRelation: "clients";
             referencedColumns: ["id"];
           },
@@ -1329,6 +1319,15 @@ export type Database = {
       };
     };
     Functions: {
+      add_client: {
+        Args: {
+          p_company: string;
+          p_contact: string;
+          p_email: string;
+          p_phone: string;
+        };
+        Returns: string;
+      };
       chat_channels: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1392,6 +1391,17 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+      };
+      update_invoice: {
+        Args: {
+          p_due_date: string;
+          p_invoice_id: string;
+          p_issue_date: string;
+          p_items: Json;
+          p_notes?: string;
+          p_tax_percent: number;
+        };
+        Returns: undefined;
       };
     };
     Enums: {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { insert, remove, useClients, useSave, type Client } from "../data";
+import { addClient, useClients, useSave, type Client } from "../data";
 import { formatMoney } from "../format";
 import { CLIENT_STATUSES, label } from "../labels";
 import type { Open } from "../search";
@@ -169,22 +169,9 @@ function AddClient({ onClose, open }: { onClose: () => void; open: Open }) {
       onSubmit={() =>
         save.mutate({
           run: async () => {
-            const client = await insert("clients", { company_name: form.company.trim() });
-            try {
-              await insert("client_contacts", {
-                client_id: client.id,
-                full_name: form.contact.trim(),
-                email: form.email.trim() || null,
-                phone: form.phone.trim(),
-                is_primary: true,
-              });
-            } catch (err) {
-              // Don't leave a half-made client behind; the form is still open to retry.
-              await remove("clients", client.id);
-              throw err;
-            }
+            const id = await addClient(form);
             onClose();
-            open(client.id);
+            open(id);
           },
           done: "Client added",
         })
